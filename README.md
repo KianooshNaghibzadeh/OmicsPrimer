@@ -9,7 +9,7 @@ OmicsPrimer is an interactive, fully referenced introduction to omics for resear
 | Section | What it covers |
 |---|---|
 | Start here | Who the guide is for, what you will learn, the story of a cell in eight chapters (from gene to function, genome and variants, gene structure, epigenome, mRNA, proteins, metabolites, lipids), and the four kinds of evidence |
-| Omics layers | Genomics, epigenomics, transcriptomics, proteomics, metabolomics and lipidomics: biology, example assays, file formats, standard workflow, tools and databases |
+| Omics layers | Genomics, epigenomics, transcriptomics, proteomics, metabolomics and lipidomics: biology, example assays, file formats, tools and databases |
 | Instruments | How sequencers, single-cell platforms, methylation arrays, mass spectrometers, affinity assays and NMR turn molecules into data |
 | File formats | Annotated FASTQ, SAM/BAM, CRAM, VCF, BED and AnnData records |
 | Glossary | Searchable definitions of common terms |
