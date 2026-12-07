@@ -2,7 +2,7 @@
 
 **Website: [kianooshnaghibzadeh.github.io/OmicsPrimer](https://kianooshnaghibzadeh.github.io/OmicsPrimer/)**
 
-OmicsPrimer is an interactive, fully referenced introduction to omics for researchers who come to biology from computational, engineering or physical-science backgrounds. It explains how a gene becomes a function, what each omics layer measures, how the instruments produce the data, and how to read the common file formats. Every factual sentence is referenced, with the references listed at the end of each section.
+OmicsPrimer is an interactive, fully referenced introduction to omics for researchers who come to biology from different backgrounds. It explains how a gene becomes a function, what each omics layer measures, how the instruments produce the data, and how to read the common file formats. Every factual sentence is referenced, with the references listed at the end of each section.
 
 ## What is on the website
 
