@@ -152,6 +152,7 @@ canvas { width: 100%; display: block; }
 .dline { text-align: left; border: 1px solid transparent; background: transparent; padding: 6px 8px; border-radius: 6px; cursor: pointer; color: var(--ink); white-space: pre; }
 .dline:hover { border-color: var(--line); }
 .dline.on { background: var(--accent-soft); border-color: var(--accent); }
+.fmt-full { margin: 4px 0 14px; font-size: 1.02rem; }
 .explain { margin-top: 12px; padding: 12px 14px; border-left: 3px solid var(--accent); background: var(--panel); }
 .search { width: 100%; max-width: 420px; font: 1rem var(--f-body); padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
 #g-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 0; }
@@ -1126,9 +1127,13 @@ const CITES = {
   "t": "UCSC Genome Browser. Data file formats (BED, narrowPeak).",
   "u": "https://genome.ucsc.edu/FAQ/FAQformat.html"
  },
+ "cramwiki": {
+  "t": "CRAM (file format). Wikipedia.",
+  "u": "https://en.wikipedia.org/wiki/CRAM_(file_format)"
+ },
  "anndata": {
   "t": "anndata documentation (scverse).",
-  "u": "https://anndata.readthedocs.io"
+  "u": "https://anndata.readthedocs.io/en/latest/fileformat-prose.html"
  },
  "fastqc": {
   "t": "Babraham Bioinformatics. FastQC.",
@@ -2078,6 +2083,7 @@ const QUIZ = [
 
 const FORMATS = {
  "fastq": {
+  "full": "FASTQ stands for FASTA + Quality: a text format that stores each sequencing read together with a quality score for every base. [[cock]]",
   "title": "FASTQ record (Illumina)",
   "lines": [
    [
@@ -2099,6 +2105,7 @@ const FORMATS = {
   ]
  },
  "bam": {
+  "full": "SAM stands for Sequence Alignment/Map and BAM for Binary Alignment/Map, the compressed binary version of SAM; both store sequencing reads aligned to a reference genome. [[samtools,samspec]]",
   "title": "SAM/BAM alignment (SAM v1.6)",
   "lines": [
    [
@@ -2128,6 +2135,7 @@ const FORMATS = {
   ]
  },
  "cram": {
+  "full": "CRAM stands for Compressed Reference-oriented Alignment Map: an alternative to BAM that stores each aligned read as its differences from the reference genome. [[cramwiki,fritz]]",
   "title": "CRAM (reference-based compression)",
   "lines": [
    [
@@ -2149,6 +2157,7 @@ const FORMATS = {
   ]
  },
  "vcf": {
+  "full": "VCF stands for Variant Call Format: a text format for SNPs, insertions, deletions and structural variants, with a genotype for each sample. [[danecek2011]]",
   "title": "VCF data line (VCF 4.x)",
   "lines": [
    [
@@ -2162,6 +2171,7 @@ const FORMATS = {
   ]
  },
  "bed": {
+  "full": "BED stands for Browser Extensible Data: a text format for genomic regions, originally defined for annotation tracks in the UCSC Genome Browser. [[ucscbed]]",
   "title": "BED interval (narrowPeak style)",
   "lines": [
    [
@@ -2171,6 +2181,7 @@ const FORMATS = {
   ]
  },
  "h5ad": {
+  "full": "h5ad is an HDF5 file holding an AnnData (Annotated Data) object, the annotated cells x genes matrix used by Scanpy. [[anndata,scanpy]]",
   "title": "AnnData (.h5ad) layout",
   "lines": [
    [
@@ -2370,8 +2381,9 @@ const FORMATS = {
     var F = FORMATS[k];
     $$("#fmt-tabs .tab").forEach(function (b) { var on = b.getAttribute("data-k") === k; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     var C = Citer("r-fmt-" + k);
+    var fullHtml = F.full ? '<p class="fmt-full">' + C.c(F.full) + "</p>" : "";
     var expl = F.lines.map(function (l) { return C.c(l[1]); });
-    var html = "<h3>" + esc(F.title) + '</h3><div class="decoder">' + F.lines.map(function (l, i) { return '<button type="button" class="dline' + (i === 0 ? " on" : "") + '" data-i="' + i + '"><code>' + esc(l[0]) + "</code></button>"; }).join("") + '</div><p class="explain" id="fmt-explain">' + expl[0] + '</p><div class="boxref"><h4>References for this format</h4>' + C.list() + "</div>";
+    var html = "<h3>" + esc(F.title) + "</h3>" + fullHtml + '<div class="decoder">' + F.lines.map(function (l, i) { return '<button type="button" class="dline' + (i === 0 ? " on" : "") + '" data-i="' + i + '"><code>' + esc(l[0]) + "</code></button>"; }).join("") + '</div><p class="explain" id="fmt-explain">' + expl[0] + '</p><div class="boxref"><h4>References for this format</h4>' + C.list() + "</div>";
     $("#fmt-body").innerHTML = html;
     $$("#fmt-body .dline").forEach(function (b) { b.addEventListener("click", function () { $$("#fmt-body .dline").forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on"); $("#fmt-explain").innerHTML = expl[+b.getAttribute("data-i")]; }); });
   }
