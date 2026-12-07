@@ -1493,6 +1493,7 @@ const QUIZ = [
 
 const FORMATS = {
  "fastq": {
+  "full": "FASTQ is a text format that stores the raw reads from a sequencer: each read has a name, its base calls, and a quality score for every base. [[cock]]",
   "title": "FASTQ record (Illumina)",
   "lines": [
    [
