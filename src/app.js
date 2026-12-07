@@ -135,9 +135,9 @@
     }).join("");
     $$("#layer-tabs .tab").forEach(function (b) { b.addEventListener("click", function () { location.hash = "layer-" + b.getAttribute("data-id"); }); });
     var rows = LAYERS.map(function (l) {
-      return "<tr><th scope=\"row\"><a href=\"#layer-" + l.id + "\">" + esc(l.name) + "</a></th><td>" + esc(l.molecule) + "</td><td>" + esc(strip(l.shape)) + "</td><td class=\"mono\">" + esc(l.formats) + "</td></tr>";
+      return "<tr><th scope=\"row\"><a href=\"#layer-" + l.id + "\">" + esc(l.name) + "</a></th><td>" + esc(l.molecule) + "</td><td class=\"mono\">" + esc(l.formats) + "</td></tr>";
     }).join("");
-    $("#layer-matrix").innerHTML = "<thead><tr><th>Layer</th><th>Measured entity</th><th>Data matrix</th><th>File formats</th></tr></thead><tbody>" + rows + "</tbody>";
+    $("#layer-matrix").innerHTML = "<thead><tr><th>Layer</th><th>Measured entity</th><th>File formats</th></tr></thead><tbody>" + rows + "</tbody>";
   }
   function showLayer(id) {
     var L = LAYERS.filter(function (l) { return l.id === id; })[0] || LAYERS[0];
@@ -145,14 +145,14 @@
     $$("#layer-tabs .tab").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-id") === L.id); b.setAttribute("aria-pressed", b.getAttribute("data-id") === L.id); });
     var box = function (name) { return Citer("r-" + L.id + "-" + name); };
     var refs = function (C) { var l = C.list(); return l ? '<div class="boxref"><h4>References</h4>' + l + "</div>" : ""; };
-    var C0 = box("head"), C1 = box("bio"), C2 = box("assay"), C3 = box("shape"), C4 = box("noise"), C5 = box("flow");
+    var steps = function (C, arr) { return '<ol class="steps">' + arr.map(function (s) { return "<li>" + C.c(s) + "</li>"; }).join("") + "</ol>"; };
+    var C0 = box("head"), C1 = box("bio"), C2 = box("assay"), C5 = box("flow");
     var html = '<div class="layer-head h-' + L.hue + '"><h2>' + esc(L.name) + '</h2><p class="plain"><strong>In plain words:</strong> ' + C0.c(L.plain) + '</p><p class="lede">The question it answers: ' + esc(L.question) + "</p>" + refs(C0) + "</div>";
     html += '<div class="grid2"><section class="card"><h3>The biology, briefly</h3><p>' + C1.c(L.biology) + '</p><p class="meta"><span class="tag">Measured entity</span> ' + esc(L.molecule) + "</p>" + refs(C1) + "</section>";
-    html += '<section class="card"><h3>Assays</h3><dl class="assays">' + L.assays.map(function (x) { return "<dt>" + esc(x[0]) + "</dt><dd>" + C2.c(x[1]) + "</dd>"; }).join("") + "</dl>" + refs(C2) + "</section></div>";
-    html += '<div class="grid2"><section class="card"><h3>Data shape</h3><p>' + C3.c(L.shape) + '</p><p class="meta"><span class="tag">Formats</span> <span class="mono">' + esc(L.formats) + '</span></p><h3>If you come from computer science</h3><p>' + C3.c(L.cs) + "</p>" + refs(C3) + "</section>";
-    html += '<section class="card warn"><h3>Where noise and bias creep in</h3><ul>' + L.noise.map(function (x) { return "<li>" + C4.c(x) + "</li>"; }).join("") + "</ul>" + refs(C4) + "</section></div>";
-    html += '<section class="card note"><h3>Good questions to ask your wet-lab colleagues</h3><ul class="ask">' + L.ask.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></section>";
-    html += '<section class="card"><h3>Standard workflow</h3><ol class="steps">' + L.pipeline.map(function (s) { return "<li>" + C5.c(s) + "</li>"; }).join("") + "</ol>" + refs(C5) + "</section>";
+    html += '<section class="card"><h3>Example assays</h3><dl class="assays">' + L.assays.map(function (x) { return "<dt>" + esc(x[0]) + "</dt><dd>" + C2.c(x[1]) + "</dd>"; }).join("") + "</dl>" + refs(C2) + "</section></div>";
+    html += '<section class="card"><h3>File formats</h3><p class="mono">' + esc(L.formats) + '</p><p class="small">See <a href="#formats">File formats</a> for annotated examples.</p></section>';
+    var flow = L.pipelines ? L.pipelines.map(function (p) { return "<h4 class=\"subflow\">" + esc(p[0]) + "</h4>" + steps(C5, p[1]); }).join("") : steps(C5, L.pipeline);
+    html += '<section class="card"><h3>Standard workflow</h3>' + flow + refs(C5) + "</section>";
     html += '<div class="grid2"><section class="card"><h3>Core tools</h3><p class="chips">' + L.tools.map(function (t) { return link(t[0], t[1]); }).join("") + '</p></section><section class="card"><h3>Public data and databases</h3><p class="chips">' + L.dbs.map(function (t) { return link(t[0], t[1]); }).join("") + "</p></section></div>";
     $("#layer-body").innerHTML = html;
   }

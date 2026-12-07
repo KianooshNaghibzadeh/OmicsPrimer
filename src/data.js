@@ -1,4 +1,4 @@
-/* OmicsPrimer 2 content model. Every cited sentence ends with [[key]] markers that resolve in CITES. */
+/* OmicsPrimer content model. Every cited sentence ends with [[key]] markers that resolve in CITES. */
 
 const CITES = {
  "crick": {
@@ -628,6 +628,10 @@ const CITES = {
  "saltiel": {
   "t": "Saltiel & Kahn (2001). Nature 414:799.",
   "u": "https://doi.org/10.1038/414799a"
+ },
+ "karki": {
+  "t": "Karki et al. (2015). BMC Med Genomics 8:37.",
+  "u": "https://doi.org/10.1186/s12920-015-0115-z"
  }
 };
 
@@ -637,18 +641,13 @@ const LAYERS = [
   "name": "Genomics",
   "hue": "g",
   "plain": "Genomics reads the DNA sequence each person inherited, and the changes a tumour or other clone acquires later. [[lander,stratton]] It changes very little over a lifetime, which makes it a stable anchor for the other layers. [[hasin]]",
-  "ask": [
-   "Is this germline, somatic, or both? Is there a matched normal sample?",
-   "What is the tumour purity, and how was it estimated?",
-   "Which capture kit or panel was used, and which genome build were reads aligned to?"
-  ],
   "molecule": "DNA sequence (nuclear and mitochondrial genome)",
   "question": "Which heritable (germline) or acquired (somatic) sequence variants does this individual or tumour carry?",
   "biology": "Germline variants are inherited and present in every cell, whereas somatic variants arise during life in a subset of cells, such as a tumour. [[stratton]] In tumour sequencing, the fraction of reads carrying a somatic variant (the variant allele fraction) depends on tumour purity, ploidy and clonality. [[carter]] A typical human genome differs from the reference at about 4.1 to 5.0 million sites, most of them single-nucleotide variants and short insertions or deletions. [[g1k]]",
   "assays": [
    [
     "Whole-genome sequencing (WGS)",
-    "Short reads are sequenced across the whole genome, and an average depth of about 30x is a common target for germline variant calling. [[bentley]]"
+    "DNA is randomly fragmented and the fragments are sequenced as short reads across the whole genome (shotgun sequencing); an average depth of about 30x is a common target for germline variant calling. [[bentley,lander]]"
    ],
    [
     "Whole-exome and targeted panels",
@@ -662,14 +661,6 @@ const LAYERS = [
     "SNP genotyping arrays",
     "Arrays genotype hundreds of thousands to millions of predefined sites, and untyped variants are filled in by imputation against reference panels. [[marchini]]"
    ]
-  ],
-  "shape": "Genotypes form a samples x variants matrix with values 0, 1 or 2 (the number of alternative alleles), or variant allele fractions between 0 and 1 for somatic data. [[danecek2011]] Most variants are rare, so the matrix is very sparse. [[gnomad]]",
-  "noise": [
-   "Reads from repeats and segmental duplications map ambiguously. [[treangen]]",
-   "Alignment to a single reference genome favours reference alleles and misses sequence that is absent from the reference. [[ballouz]]",
-   "PCR and optical duplicates inflate apparent support for an allele, so they are marked before variant calling. [[mckenna]]",
-   "Tumour purity and ploidy distort variant allele fractions, so subclonal variants sit near the detection limit. [[carter,mutect]]",
-   "Population structure confounds association tests unless it is modelled, for example with principal components. [[price]]"
   ],
   "pipeline": [
    "Check read quality with FastQC and MultiQC. [[fastqc]]",
@@ -722,22 +713,16 @@ const LAYERS = [
     "https://portal.gdc.cancer.gov"
    ]
   ],
-  "formats": "FASTQ, BAM/CRAM, VCF/BCF, BED",
-  "cs": "A VCF file is effectively a sparse, typed matrix of variants by samples, with quality fields for every genotype. [[danecek2011]] Variant calling can be treated as classification: DeepVariant, for example, turns read pileups into images and classifies them with a convolutional neural network. [[poplin]]"
+  "formats": "FASTQ, BAM/CRAM, VCF/BCF, BED"
  },
  {
   "id": "epigenomics",
   "name": "Epigenomics",
   "hue": "e",
   "plain": "Epigenomics measures the chemical marks and packaging that decide which parts of the genome a cell can use. [[allis]] Two cells with identical DNA can look completely different here. [[roadmap]]",
-  "ask": [
-   "Which tissue or cell type is this, and how pure is it?",
-   "Array, bisulfite sequencing or native long-read calls?",
-   "Were samples processed on the same array plates or sequencing runs as the comparison group?"
-  ],
   "molecule": "Chemical marks on DNA and histones; chromatin accessibility and 3D conformation",
   "question": "Which regulatory regions are open, methylated or bound in this cell type and state?",
-  "biology": "Epigenetic state regulates which genes can be transcribed without changing the DNA sequence. [[allis]] Methylation of cytosines in CpG-rich promoters is generally associated with gene silencing. [[jones]] Accessible chromatin marks active promoters and enhancers, and histone modifications such as H3K27ac and H3K27me3 mark active and Polycomb-repressed regions. [[encode,roadmap]] Epigenomes are strongly cell-type specific. [[roadmap]]",
+  "biology": "Epigenetic marks on DNA and histones influence which genes are accessible to the transcription machinery, without changing the DNA sequence itself. [[allis]] Methylation of cytosines in CpG-rich promoters is generally associated with gene silencing. [[jones]] Accessible chromatin marks active promoters and enhancers, and histone modifications such as H3K27ac and H3K27me3 mark active and Polycomb-repressed regions. [[encode,roadmap]] Epigenomes are strongly cell-type specific. [[roadmap]]",
   "assays": [
    [
     "Methylation arrays (Illumina EPIC)",
@@ -763,15 +748,6 @@ const LAYERS = [
     "Hi-C",
     "Proximity ligation captures which genomic regions contact each other in three dimensions. [[lieberman]]"
    ]
-  ],
-  "shape": "Methylation data form a samples x CpG matrix of beta values between 0 and 1. [[du2010]] Accessibility data form cells or samples x peaks (or genomic bins) count matrices. [[chen2019]]",
-  "noise": [
-   "Cell-type composition is the dominant confounder in bulk methylation data and can be estimated with reference-based deconvolution. [[houseman]]",
-   "Beta values are heteroscedastic near 0 and 1, so M-values (log2 of beta divided by 1 minus beta) are preferred for linear models. [[du2010]]",
-   "Array probes can cross-hybridise or overlap SNPs, which produces artefactual signal that should be masked. [[sesame]]",
-   "The two probe designs on Illumina arrays (type I and type II) have different value distributions and need normalisation. [[teschendorff]]",
-   "Single-cell ATAC data are extremely sparse and close to binary. [[chen2019]]",
-   "ChIP-seq quality depends on antibody specificity and is assessed with metrics such as FRiP and strand cross-correlation. [[landt]]"
   ],
   "pipeline": [
    "Arrays: import IDAT files and normalise with minfi or SeSAMe. [[minfi,sesame]]",
@@ -824,19 +800,13 @@ const LAYERS = [
     "https://www.ncbi.nlm.nih.gov/geo/"
    ]
   ],
-  "formats": "IDAT, BAM, bedGraph, bigWig, narrowPeak, fragments.tsv.gz, .hic / .cool",
-  "cs": "Peaks, CpG sites and genes are all stored as intervals on genomic coordinates, for example in BED files, so interval overlap is the core join operation of the field. [[ucscbed]]"
+  "formats": "IDAT, BAM, bedGraph, bigWig, narrowPeak, fragments.tsv.gz, .hic / .cool"
  },
  {
   "id": "transcriptomics",
   "name": "Transcriptomics",
   "hue": "t",
   "plain": "Transcriptomics counts the RNA messages a cell is producing at the moment of sampling. [[conesa]] It is the most widely used dynamic readout, but RNA levels only partly predict protein levels. [[liu]]",
-  "ask": [
-   "How many biological replicates per group, and how were samples assigned to batches?",
-   "What were the RNA quality scores (RIN), and was it poly(A) or rRNA depletion?",
-   "For single-cell: how many donors, and were cells or nuclei captured?"
-  ],
   "molecule": "RNA transcripts (mRNA, lncRNA, small RNA)",
   "question": "Which genes and isoforms are being expressed, in which cells, and how does this change between conditions?",
   "biology": "Transcription converts DNA into RNA, and the amount of each RNA reflects both its synthesis and its degradation. [[yang]] RNA is the most commonly profiled dynamic layer because sequencing can measure all genes at once. [[conesa]] mRNA levels explain much, but not all, of the variation in protein levels, because translation and protein turnover are regulated separately. [[liu,li2014]]",
@@ -858,22 +828,7 @@ const LAYERS = [
     "Full-length transcripts sequenced on nanopore or PacBio reveal isoforms directly. [[glinos]]"
    ]
   ],
-  "shape": "Data form samples or cells x genes matrices of non-negative integer counts, covering about 20,000 protein-coding genes and many non-coding genes. [[frankish]] Single-cell matrices are highly sparse. [[heumos]]",
-  "noise": [
-   "Counts are overdispersed relative to a Poisson model and are usually modelled with a negative binomial distribution, Var(Y) = mu + alpha mu^2. [[deseq2,edger]]",
-   "Library size and composition differ between samples, so size factors (DESeq2 median-of-ratios, edgeR TMM) are used instead of raw counts. [[deseq2,edger]]",
-   "Single-cell data contain ambient RNA, doublets and low-quality cells with a high mitochondrial read fraction. [[heumos,wolock,ilicic]]",
-   "Batch is often confounded with condition when samples are not randomised across processing runs. [[leek2010]]",
-   "Treating cells from the same donor as independent replicates inflates false positives, and aggregating to pseudobulk per donor avoids this. [[squair]]"
-  ],
-  "pipeline": [
-   "Check read quality with FastQC and MultiQC. [[fastqc]]",
-   "Quantify by alignment with STAR, or by pseudo-alignment with salmon or kallisto. [[star,salmon,kallisto]]",
-   "Normalise and estimate dispersions. [[deseq2]]",
-   "Test for differential expression with DESeq2, edgeR or limma-voom. [[deseq2,edger,voom]]",
-   "Test gene sets, for example with GSEA and MSigDB. [[gsea,msigdb]]",
-   "Single-cell: filter, normalise, select features, reduce dimensions, cluster and annotate with Scanpy, Seurat or scvi-tools. [[scanpy,seurat,scvi]]"
-  ],
+  "pipeline": null,
   "tools": [
    [
     "STAR",
@@ -927,53 +882,56 @@ const LAYERS = [
    ]
   ],
   "formats": "FASTQ, BAM, counts matrix (TSV), Matrix Market (.mtx), .h5ad (AnnData), .rds (Seurat)",
-  "cs": "A single-cell dataset is a sparse count matrix plus a cell-cell nearest-neighbour graph built on a low-dimensional embedding. [[scanpy]] Clusters are hypotheses, and how many you find depends on a resolution parameter that you choose. [[heumos]]"
+  "pipelines": [
+   [
+    "Bulk RNA-seq",
+    [
+     "Check read quality with FastQC and MultiQC. [[fastqc]]",
+     "Quantify genes by alignment with STAR, or by pseudo-alignment with salmon or kallisto. [[star,salmon,kallisto]]",
+     "Normalise for library size and estimate dispersions. [[deseq2]]",
+     "Test for differential expression with DESeq2, edgeR or limma-voom. [[deseq2,edger,voom]]",
+     "Test gene sets, for example with GSEA and MSigDB. [[gsea,msigdb]]"
+    ]
+   ],
+   [
+    "Single-cell RNA-seq",
+    [
+     "Turn raw reads into a cell x gene count matrix using cell barcodes and UMIs. [[zheng]]",
+     "Remove low-quality cells (for example with a high mitochondrial read fraction) and doublets. [[ilicic,wolock]]",
+     "Normalise counts and select highly variable genes. [[heumos]]",
+     "Integrate batches or samples if needed, for example with scVI. [[scvi]]",
+     "Reduce dimensions, build a neighbour graph and cluster cells with Scanpy or Seurat. [[scanpy,seurat]]",
+     "Annotate cell types from marker genes or reference atlases. [[heumos]]",
+     "Compare conditions per cell type by aggregating counts per donor (pseudobulk). [[squair]]"
+    ]
+   ]
+  ]
  },
  {
   "id": "proteomics",
   "name": "Proteomics",
   "hue": "p",
   "plain": "Proteomics identifies and quantifies the proteins themselves, the molecules that carry out most cellular functions and that most drugs act on. [[aeb2016,santos]]",
-  "ask": [
-   "Was acquisition DDA, DIA or TMT, and how many runs per batch?",
-   "How were missing values handled before I received the table?",
-   "For plasma: was depletion of abundant proteins performed?"
-  ],
   "molecule": "Proteins, peptides and their post-translational modifications (PTMs)",
   "question": "Which proteins and modified forms are present, at what abundance, and how do they change?",
   "biology": "Proteins are the main functional molecules of the cell, and their abundance and activity are shaped by translation, degradation and post-translational modifications such as phosphorylation. [[aeb2016,aeb2018]] Plasma protein concentrations span more than 10 orders of magnitude, from albumin to low-abundance signalling proteins, which limits how deeply plasma can be measured. [[anderson]]",
   "assays": [
    [
-    "Bottom-up LC-MS/MS, DDA",
-    "Proteins are digested with trypsin, peptides are separated by liquid chromatography, and the most intense precursor ions are selected for fragmentation. [[aeb2003,ludwig]]"
-   ],
-   [
-    "Bottom-up LC-MS/MS, DIA",
-    "All precursors in successive m/z windows are fragmented, which gives more reproducible quantification and fewer missing values than DDA. [[ludwig]]"
-   ],
-   [
-    "Isobaric labelling (TMT)",
-    "Isobaric tags multiplex up to 18 samples in one run, and co-isolated peptides cause ratio compression. [[tmt18,ting]]"
+    "LC-MS/MS (mass spectrometry)",
+    "Proteins are digested with trypsin, the peptides are separated by liquid chromatography and measured in the mass spectrometer, either by selecting the most intense ions for fragmentation (data-dependent acquisition, DDA) or by fragmenting all ions in successive m/z windows (data-independent acquisition, DIA). [[aeb2003,ludwig]]"
    ],
    [
     "Affinity proteomics",
-    "Olink (proximity extension) and SomaScan (aptamers) measure predefined proteins at high throughput in plasma. [[assarsson,gold]]"
+    "Olink (proximity extension with paired antibodies) and SomaScan (modified aptamers) measure predefined proteins at high throughput in plasma or serum. [[assarsson,gold]]"
    ]
-  ],
-  "shape": "Data form a samples x protein groups matrix of log intensities, and deep cell-line proteomes reach about 10,000 proteins. [[bekker]] Missing values are common. [[lazar]]",
-  "noise": [
-   "Missing values are often missing not at random, because low-abundance proteins fall below detection, and the choice of imputation changes the results. [[lazar]]",
-   "Peptides shared between proteins make protein inference ambiguous, so results are reported as protein groups. [[nesv]]",
-   "Identification errors are controlled with a target-decoy false discovery rate, usually 1%. [[elias]]",
-   "Run-order drift and sample preparation batches add technical variation that must be designed around. [[leek2010]]",
-   "Affinity assays measure binding, and protein-altering variants can change binding and mimic differences in abundance. [[sun2018]]"
   ],
   "pipeline": [
    "Convert raw spectra to mzML with ProteoWizard. [[pwiz]]",
    "Search and quantify with MaxQuant, FragPipe (MSFragger) or DIA-NN. [[maxquant,msfragger,diann]]",
    "Control the false discovery rate and infer proteins. [[elias,nesv]]",
    "Normalise and handle missing values according to their mechanism. [[lazar]]",
-   "Test for differential abundance, for example with MSstats. [[msstats]]"
+   "Test for differential abundance, for example with MSstats. [[msstats]]",
+   "Affinity platforms (Olink, SomaScan) report normalised relative values per protein, which go to the same statistical testing after checks for plate and batch effects. [[assarsson,gold]]"
   ],
   "tools": [
    [
@@ -1015,19 +973,13 @@ const LAYERS = [
     "https://alphafold.ebi.ac.uk"
    ]
   ],
-  "formats": "Vendor RAW, mzML, mzIdentML, mzTab, search-engine TSV reports",
-  "cs": "Peptide identification is a search and ranking problem: observed fragment spectra are scored against theoretical spectra from a sequence database, and decoy sequences estimate the null score distribution. [[elias]]"
+  "formats": "Vendor RAW, mzML, mzIdentML, mzTab, search-engine TSV reports"
  },
  {
   "id": "metabolomics",
   "name": "Metabolomics",
   "hue": "m",
   "plain": "Metabolomics measures the small molecules that cells consume and produce. [[hmdb]] These molecules sit closest to the observable phenotype and respond quickly to diet, drugs and sample handling. [[hmdb,lu]]",
-  "ask": [
-   "How long between sample collection and freezing, and were participants fasting?",
-   "Are pooled QC samples and blanks included in the run order?",
-   "At which confidence level were the metabolites annotated?"
-  ],
   "molecule": "Small molecules, usually below about 1,500 Da (amino acids, sugars, organic acids, nucleotides, xenobiotics)",
   "question": "What is the biochemical phenotype downstream of genes and proteins, including diet, drugs and microbial metabolism?",
   "biology": "Metabolite levels integrate enzyme activity, substrate availability, diet, drugs and microbial metabolism. [[hmdb]] Metabolites are reactive and can interconvert during sample handling, so collection, quenching and storage strongly affect the result. [[lu]]",
@@ -1048,14 +1000,6 @@ const LAYERS = [
     "NMR",
     "NMR is less sensitive than MS but highly reproducible and quantitative. [[emwas]]"
    ]
-  ],
-  "shape": "Data form a samples x features matrix, where an untargeted feature is a pair of m/z and retention time. [[xcms]] One metabolite can give many features through isotopes, adducts and in-source fragments. [[mahieu]]",
-  "noise": [
-   "Annotation confidence ranges from an exact mass match to confirmation with a reference standard, and it should be reported as a confidence level. [[schymanski,sumner]]",
-   "Signal drifts across long runs and is corrected with pooled quality-control samples. [[dunn]]",
-   "Ion suppression from the sample matrix distorts quantification. [[annesley]]",
-   "Feature redundancy inflates dimensionality and the multiple-testing burden. [[mahieu]]",
-   "Intensities are right-skewed, so log transformation and scaling (for example Pareto scaling) are standard. [[vandenberg]]"
   ],
   "pipeline": [
    "Convert raw files to mzML. [[pwiz]]",
@@ -1108,42 +1052,29 @@ const LAYERS = [
     "https://massbank.eu"
    ]
   ],
-  "formats": "Vendor RAW, mzML, mzTab-M, feature tables (CSV)",
-  "cs": "Untargeted metabolomics is largely a two-dimensional signal-processing problem (m/z and retention time) followed by an uncertain annotation step. [[xcms,schymanski]] Unannotated features should be treated as anonymous measurements, not as named compounds. [[schymanski]]"
+  "formats": "Vendor RAW, mzML, mzTab-M, feature tables (CSV)"
  },
  {
   "id": "lipidomics",
   "name": "Lipidomics",
   "hue": "l",
   "plain": "Lipidomics focuses on fats and fat-like molecules: the building blocks of membranes, energy stores and many signalling molecules. [[fahy,vanmeer]]",
-  "ask": [
-   "Which internal standards were used, and for which lipid classes?",
-   "At which annotation level are names reported (sum composition or defined chains)?",
-   "Which extraction method was used?"
-  ],
   "molecule": "Lipids: glycerophospholipids, sphingolipids, glycerolipids, sterols, fatty acyls",
   "question": "How are membrane, storage and signalling lipids composed and remodelled?",
   "biology": "Lipids form membranes, store energy and act as signalling molecules. [[vanmeer,fahy]] A lipid class shares a head group, while individual species differ in fatty acyl chain length, unsaturation and position, which produces many isomers with identical mass. [[liebisch]] Lipidomics is a specialised branch of metabolomics with its own nomenclature and reporting standards. [[liebisch,liebisch2019]]",
   "assays": [
    [
-    "LC-MS/MS lipidomics",
-    "Reversed-phase chromatography separates lipids by their chains, while HILIC separates them by class. [[cajka]]"
+    "Untargeted LC-MS/MS",
+    "Discovery profiling of as many lipids as possible; reversed-phase chromatography separates lipids by their chains, while HILIC separates them by class. [[cajka]]"
+   ],
+   [
+    "Targeted LC-MS/MS",
+    "Predefined lipids are measured with selected transitions and class-specific internal standards, which allows quantification within each lipid class. [[liebisch2019]]"
    ],
    [
     "Shotgun (direct infusion) lipidomics",
     "Lipids are infused without chromatography, which gives high throughput but more isobaric overlap. [[han]]"
-   ],
-   [
-    "Targeted panels with internal standards",
-    "Class-specific internal standards allow quantification within each lipid class. [[liebisch2019]]"
    ]
-  ],
-  "shape": "Data form a samples x lipid species matrix, annotated at species level (PC 34:1) or molecular species level (PC 16:0_18:1). [[liebisch]]",
-  "noise": [
-   "The reported annotation level must match the evidence, because sum composition is a weaker claim than defined acyl chains. [[liebisch]]",
-   "Isobaric and isomeric overlap and in-source fragmentation can create misannotations. [[liebisch2019]]",
-   "Quantification needs class-matched internal standards because response factors differ between classes. [[liebisch2019]]",
-   "Pre-analytical handling such as storage and extraction changes lipid profiles. [[liebisch2019]]"
   ],
   "pipeline": [
    "Extract lipids, for example with the MTBE method, after adding internal standards. [[matyash]]",
@@ -1184,92 +1115,7 @@ const LAYERS = [
     "https://www.ebi.ac.uk/metabolights/"
    ]
   ],
-  "formats": "mzML, MS-DIAL alignment tables, mzTab-M",
-  "cs": "Lipid names follow a structured grammar that encodes a hierarchy (category, class, species, molecular species), so parse them with a grammar-based tool such as Goslin rather than ad hoc regular expressions. [[goslin]]"
- },
- {
-  "id": "microbiome",
-  "name": "Microbiome / Metagenomics",
-  "hue": "b",
-  "plain": "Microbiome studies ask which microbes live in or on us and what they are doing. [[lynch]] The data report proportions rather than absolute amounts, which changes the maths. [[gloor]]",
-  "ask": [
-   "16S amplicon or shotgun metagenomics, and which region or database?",
-   "Were negative extraction and PCR controls sequenced?",
-   "Is absolute load available (for example qPCR or spike-ins)?"
-  ],
-  "molecule": "DNA and RNA of microbial communities (bacteria, archaea, fungi, viruses)",
-  "question": "Which microbes are present, in what relative proportions, and what functions do they encode?",
-  "biology": "Host-associated microbes metabolise dietary compounds and drugs, shape the immune system and produce metabolites such as short-chain fatty acids that enter the host. [[lynch]] Low-biomass samples such as tissue or blood are vulnerable to contamination from laboratory reagents. [[salter]]",
-  "assays": [
-   [
-    "16S rRNA amplicon sequencing",
-    "A variable region of the 16S rRNA gene is amplified, and short regions such as V4 often resolve only genus level. [[johnson16s]]"
-   ],
-   [
-    "Shotgun metagenomics",
-    "All DNA in the sample is sequenced, giving species or strain resolution and functional genes. [[quince]]"
-   ],
-   [
-    "Metatranscriptomics",
-    "Community RNA is sequenced to infer which functions are active. [[humann]]"
-   ]
-  ],
-  "shape": "Data form samples x taxa (or gene families) count matrices with many zeros and a total constrained by sequencing depth. [[gloor]]",
-  "noise": [
-   "Data are compositional, so an increase in one taxon forces apparent decreases in others. [[gloor]]",
-   "Zeros arise both from true absence and from undersampling. [[gloor]]",
-   "Reagent contamination distorts low-biomass samples, and negative controls with tools such as decontam help remove it. [[salter,decontam]]",
-   "Rarefying discards data, so compositional or model-based methods such as ANCOM-BC or ALDEx2 are preferred for differential abundance. [[mcmurdie,ancombc,aldex2]]"
-  ],
-  "pipeline": [
-   "Amplicon data: denoise to exact sequence variants with DADA2 in QIIME 2 and assign taxonomy. [[dada2,qiime2]]",
-   "Shotgun data: remove host reads and profile taxa with MetaPhlAn or Kraken 2. [[metaphlan,kraken2]]",
-   "Profile functions with HUMAnN. [[humann]]",
-   "Analyse diversity and apply compositional transforms such as CLR. [[gloor]]",
-   "Test differential abundance with ANCOM-BC or ALDEx2. [[ancombc,aldex2]]"
-  ],
-  "tools": [
-   [
-    "QIIME 2",
-    "https://qiime2.org"
-   ],
-   [
-    "DADA2",
-    "https://benjjneb.github.io/dada2/"
-   ],
-   [
-    "MetaPhlAn",
-    "https://github.com/biobakery/MetaPhlAn"
-   ],
-   [
-    "Kraken2",
-    "https://github.com/DerrickWood/kraken2"
-   ],
-   [
-    "HUMAnN",
-    "https://github.com/biobakery/humann"
-   ],
-   [
-    "phyloseq",
-    "https://bioconductor.org/packages/phyloseq"
-   ]
-  ],
-  "dbs": [
-   [
-    "SILVA",
-    "https://www.arb-silva.de"
-   ],
-   [
-    "GTDB",
-    "https://gtdb.ecogenomic.org"
-   ],
-   [
-    "MGnify",
-    "https://www.ebi.ac.uk/metagenomics/"
-   ]
-  ],
-  "formats": "FASTQ, BIOM, feature tables (TSV), Newick trees",
-  "cs": "Relative abundance vectors live on a simplex, so Euclidean distances and Pearson correlations on raw proportions are misleading; log-ratio transforms such as the centred log-ratio are used instead. [[gloor]]"
+  "formats": "mzML, MS-DIAL alignment tables, mzTab-M"
  }
 ];
 
@@ -1765,3 +1611,4 @@ const FORMATS = {
   ]
  }
 };
+
