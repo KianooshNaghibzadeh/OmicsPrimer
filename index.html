@@ -565,13 +565,6 @@ ol.boxrefs li.flash, .story-refs li.flash { background: #fff3c4; }
   <div class="tabs" id="fmt-tabs" role="group" aria-label="Choose a file format"></div>
   <section class="card" id="fmt-body"></section>
   <section class="card">
-    <h3>SAM FLAG decoder</h3>
-    <p>The FLAG field packs twelve yes or no properties of a read into one integer, one bit each. Type a FLAG value from any BAM or CRAM to see what it means. Try 99, 147, 1024 or 2048.</p>
-    <div class="ctrl"><label for="flag-in">FLAG value <input type="number" id="flag-in" class="search" style="max-width:140px" min="0" max="4095" value="99"></label></div>
-    <ul class="flags" id="flag-out"></ul>
-    <p class="small">Bit definitions: <a href="https://samtools.github.io/hts-specs/SAMv1.pdf" target="_blank" rel="noopener">SAM format specification v1</a>.</p>
-  </section>
-  <section class="card">
     <h3>Identifier hygiene</h3>
     <ul><li>Store stable identifiers (Ensembl gene IDs, UniProt accessions, HMDB or ChEBI IDs, LIPID MAPS IDs) and map to gene symbols only for display, because symbols change over time.<sup class="cite">[<a class="citelink" href="#r-ids-1">1</a>]</sup></li><li>Record the genome build and annotation release (for example GRCh38 with a GENCODE release number) with every result.<sup class="cite">[<a class="citelink" href="#r-ids-2">2</a>]</sup></li><li>Spreadsheet software silently converts some gene symbols into dates, which has corrupted gene lists in many published supplementary files.<sup class="cite">[<a class="citelink" href="#r-ids-3">3</a>]</sup></li><li>HGNC renamed several genes, including the SEPT and MARCH families, partly to stop this conversion.<sup class="cite">[<a class="citelink" href="#r-ids-1">1</a>]</sup></li></ul>
     <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ids-1">Bruford et al. (2020). Nat Genet 52:754. <a href="https://doi.org/10.1038/s41588-020-0669-3" target="_blank" rel="noopener">doi.org/10.1038/s41588-020-0669-3</a></li><li id="r-ids-2">Frankish et al. (2019). Nucleic Acids Res 47:D766. <a href="https://doi.org/10.1093/nar/gky955" target="_blank" rel="noopener">doi.org/10.1093/nar/gky955</a></li><li id="r-ids-3">Ziemann, Eren & El-Osta (2016). Genome Biol 17:177. <a href="https://doi.org/10.1186/s13059-016-1044-7" target="_blank" rel="noopener">doi.org/10.1186/s13059-016-1044-7</a></li></ol></div>
@@ -2385,13 +2378,6 @@ const FORMATS = {
     $$("#fmt-body .dline").forEach(function (b) { b.addEventListener("click", function () { $$("#fmt-body .dline").forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on"); $("#fmt-explain").innerHTML = expl[+b.getAttribute("data-i")]; }); });
   }
 
-  /* ---------- SAM FLAG decoder ---------- */
-  var FLAGBITS = [[1, "read is paired"], [2, "both mates mapped in a proper pair"], [4, "read unmapped"], [8, "mate unmapped"], [16, "read on reverse strand"], [32, "mate on reverse strand"], [64, "first read of the pair"], [128, "second read of the pair"], [256, "secondary alignment"], [512, "failed quality checks"], [1024, "PCR or optical duplicate"], [2048, "supplementary (split) alignment"]];
-  function renderFlag() {
-    var v = parseInt($("#flag-in").value, 10); if (isNaN(v) || v < 0) v = 0; if (v > 4095) v = 4095;
-    $("#flag-out").innerHTML = FLAGBITS.map(function (b) { var on = (v & b[0]) !== 0; return '<li class="' + (on ? "set" : "") + '"><b>' + b[0] + "</b> " + (on ? "" : "not ") + b[1] + "</li>"; }).join("");
-  }
-
   /* ---------- Glossary ---------- */
   function renderGlossary() {
     var q = ($("#g-search").value || "").toLowerCase();
@@ -2430,7 +2416,6 @@ const FORMATS = {
   function init() {
     buildDogma(); buildLayerTabs(); buildFormats(); renderQuiz();
     $("#g-search").addEventListener("input", renderGlossary); renderGlossary();
-    $("#flag-in").addEventListener("input", renderFlag); renderFlag();
     $$("#iso-btns button").forEach(function (b) { b.addEventListener("click", function () { drawGene(b.getAttribute("data-k")); }); });
     drawGene("A");
     route();
