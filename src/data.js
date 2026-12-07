@@ -1493,7 +1493,6 @@ const QUIZ = [
 
 const FORMATS = {
  "fastq": {
-  "full": "FASTQ stands for FASTA + Quality: a text format that stores each sequencing read together with a quality score for every base. [[cock]]",
   "title": "FASTQ record (Illumina)",
   "lines": [
    [
@@ -1515,7 +1514,7 @@ const FORMATS = {
   ]
  },
  "bam": {
-  "full": "SAM stands for Sequence Alignment/Map and BAM for Binary Alignment/Map, the compressed binary version of SAM; both store sequencing reads aligned to a reference genome. [[samtools,samspec]]",
+  "full": "Sequence Alignment/Map (SAM) and Binary Alignment/Map (BAM), the compressed binary version of SAM, both store sequencing reads aligned to a reference genome. [[samtools,samspec]]",
   "title": "SAM/BAM alignment (SAM v1.6)",
   "lines": [
    [
@@ -1545,7 +1544,7 @@ const FORMATS = {
   ]
  },
  "cram": {
-  "full": "CRAM stands for Compressed Reference-oriented Alignment Map: an alternative to BAM that stores each aligned read as its differences from the reference genome. [[cramwiki,fritz]]",
+  "full": "Compressed Reference-oriented Alignment Map (CRAM) is an alternative to BAM that stores each aligned read as its differences from the reference genome. [[cramwiki,fritz]]",
   "title": "CRAM (reference-based compression)",
   "lines": [
    [
@@ -1567,7 +1566,7 @@ const FORMATS = {
   ]
  },
  "vcf": {
-  "full": "VCF stands for Variant Call Format: a text format for SNPs, insertions, deletions and structural variants, with a genotype for each sample. [[danecek2011]]",
+  "full": "Variant Call Format (VCF) is a text format for SNPs, insertions, deletions and structural variants, with a genotype for each sample. [[danecek2011]]",
   "title": "VCF data line (VCF 4.x)",
   "lines": [
    [
@@ -1581,7 +1580,7 @@ const FORMATS = {
   ]
  },
  "bed": {
-  "full": "BED stands for Browser Extensible Data: a text format for genomic regions, originally defined for annotation tracks in the UCSC Genome Browser. [[ucscbed]]",
+  "full": "Browser Extensible Data (BED) is a text format for genomic regions, originally defined for annotation tracks in the UCSC Genome Browser. [[ucscbed]]",
   "title": "BED interval (narrowPeak style)",
   "lines": [
    [
@@ -1591,7 +1590,7 @@ const FORMATS = {
   ]
  },
  "h5ad": {
-  "full": "h5ad is an HDF5 file holding an AnnData (Annotated Data) object, the annotated cells x genes matrix used by Scanpy. [[anndata,scanpy]]",
+  "full": "HDF5 AnnData (h5ad) is an HDF5 file holding an Annotated Data (AnnData) object, the annotated cells x genes matrix used by Scanpy. [[anndata,scanpy]]",
   "title": "AnnData (.h5ad) layout",
   "lines": [
    [
