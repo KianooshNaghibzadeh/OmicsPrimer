@@ -174,13 +174,6 @@
     $$("#fmt-body .dline").forEach(function (b) { b.addEventListener("click", function () { $$("#fmt-body .dline").forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on"); $("#fmt-explain").innerHTML = expl[+b.getAttribute("data-i")]; }); });
   }
 
-  /* ---------- SAM FLAG decoder ---------- */
-  var FLAGBITS = [[1, "read is paired"], [2, "both mates mapped in a proper pair"], [4, "read unmapped"], [8, "mate unmapped"], [16, "read on reverse strand"], [32, "mate on reverse strand"], [64, "first read of the pair"], [128, "second read of the pair"], [256, "secondary alignment"], [512, "failed quality checks"], [1024, "PCR or optical duplicate"], [2048, "supplementary (split) alignment"]];
-  function renderFlag() {
-    var v = parseInt($("#flag-in").value, 10); if (isNaN(v) || v < 0) v = 0; if (v > 4095) v = 4095;
-    $("#flag-out").innerHTML = FLAGBITS.map(function (b) { var on = (v & b[0]) !== 0; return '<li class="' + (on ? "set" : "") + '"><b>' + b[0] + "</b> " + (on ? "" : "not ") + b[1] + "</li>"; }).join("");
-  }
-
   /* ---------- Glossary ---------- */
   function renderGlossary() {
     var q = ($("#g-search").value || "").toLowerCase();
@@ -219,7 +212,6 @@
   function init() {
     buildDogma(); buildLayerTabs(); buildFormats(); renderQuiz();
     $("#g-search").addEventListener("input", renderGlossary); renderGlossary();
-    $("#flag-in").addEventListener("input", renderFlag); renderFlag();
     $$("#iso-btns button").forEach(function (b) { b.addEventListener("click", function () { drawGene(b.getAttribute("data-k")); }); });
     drawGene("A");
     route();
