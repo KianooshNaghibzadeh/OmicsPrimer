@@ -151,8 +151,6 @@
     html += '<div class="grid2"><section class="card"><h3>The biology, briefly</h3><p>' + C1.c(L.biology) + '</p><p class="meta"><span class="tag">Measured entity</span> ' + esc(L.molecule) + "</p>" + refs(C1) + "</section>";
     html += '<section class="card"><h3>Example assays</h3><dl class="assays">' + L.assays.map(function (x) { return "<dt>" + esc(x[0]) + "</dt><dd>" + C2.c(x[1]) + "</dd>"; }).join("") + "</dl>" + refs(C2) + "</section></div>";
     html += '<section class="card"><h3>File formats</h3><p class="mono">' + esc(L.formats) + '</p><p class="small">See <a href="#formats">File formats</a> for annotated examples.</p></section>';
-    var flow = L.pipelines ? L.pipelines.map(function (p) { return "<h4 class=\"subflow\">" + esc(p[0]) + "</h4>" + steps(C5, p[1]); }).join("") : steps(C5, L.pipeline);
-    html += '<section class="card"><h3>Standard workflow</h3>' + flow + refs(C5) + "</section>";
     html += '<div class="grid2"><section class="card"><h3>Core tools</h3><p class="chips">' + L.tools.map(function (t) { return link(t[0], t[1]); }).join("") + '</p></section><section class="card"><h3>Public data and databases</h3><p class="chips">' + L.dbs.map(function (t) { return link(t[0], t[1]); }).join("") + "</p></section></div>";
     $("#layer-body").innerHTML = html;
   }
