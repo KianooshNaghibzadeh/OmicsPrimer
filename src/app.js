@@ -166,8 +166,9 @@
     var F = FORMATS[k];
     $$("#fmt-tabs .tab").forEach(function (b) { var on = b.getAttribute("data-k") === k; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     var C = Citer("r-fmt-" + k);
+    var fullHtml = F.full ? '<p class="fmt-full">' + C.c(F.full) + "</p>" : "";
     var expl = F.lines.map(function (l) { return C.c(l[1]); });
-    var html = "<h3>" + esc(F.title) + '</h3><div class="decoder">' + F.lines.map(function (l, i) { return '<button type="button" class="dline' + (i === 0 ? " on" : "") + '" data-i="' + i + '"><code>' + esc(l[0]) + "</code></button>"; }).join("") + '</div><p class="explain" id="fmt-explain">' + expl[0] + '</p><div class="boxref"><h4>References for this format</h4>' + C.list() + "</div>";
+    var html = "<h3>" + esc(F.title) + "</h3>" + fullHtml + '<div class="decoder">' + F.lines.map(function (l, i) { return '<button type="button" class="dline' + (i === 0 ? " on" : "") + '" data-i="' + i + '"><code>' + esc(l[0]) + "</code></button>"; }).join("") + '</div><p class="explain" id="fmt-explain">' + expl[0] + '</p><div class="boxref"><h4>References for this format</h4>' + C.list() + "</div>";
     $("#fmt-body").innerHTML = html;
     $$("#fmt-body .dline").forEach(function (b) { b.addEventListener("click", function () { $$("#fmt-body .dline").forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on"); $("#fmt-explain").innerHTML = expl[+b.getAttribute("data-i")]; }); });
   }
