@@ -1,40 +1,30 @@
 # OmicsPrimer
 
-An interactive introduction to omics for computational researchers: how a gene becomes a function, what each omics layer measures, how the instruments produce the data, and how to read the common file formats. Written for the QuantOmics NSERC CREATE program (https://quantomics.netlify.app/) by Kianoosh Naghibzadeh. Every factual sentence is referenced, with the references listed at the end of each section.
+**Website: [kianooshnaghibzadeh.github.io/OmicsPrimer](https://kianooshnaghibzadeh.github.io/OmicsPrimer/)**
 
-## Contents
+OmicsPrimer is an interactive, fully referenced introduction to omics for researchers who come to biology from computational, engineering or physical-science backgrounds. It explains how a gene becomes a function, what each omics layer measures, how the instruments produce the data, and how to read the common file formats. Every factual sentence is referenced, with the references listed at the end of each section.
+
+## What is on the website
 
 | Section | What it covers |
 |---|---|
-| 00 Start here | Who the guide is for, learning outcomes, suggested path, the story of a cell in eight chapters (big picture from gene to function, genome, gene structure with exons, introns and UTRs, epigenome, mRNA, proteins, metabolites, lipids) with numbered references, evidence levels |
-| 01 Omics layers | Genomics, epigenomics, transcriptomics, proteomics, metabolomics, lipidomics, microbiome: biology, assays, data shape, noise, workflow, tools, databases |
-| 02 Instruments | How short-read, nanopore and HiFi sequencing, droplet single-cell, methylation arrays, LC-MS/MS, affinity proteomics and NMR produce data |
-| 03 File formats | Annotated FASTQ, SAM/BAM, CRAM, VCF, BED and AnnData records; SAM FLAG decoder |
-| 04 Glossary | Searchable glossary |
-| 05 Quiz | 10 questions with explanations |
+| Start here | Who the guide is for, what you will learn, the story of a cell in eight chapters (from gene to function, genome, gene structure, epigenome, mRNA, proteins, metabolites, lipids), and the four kinds of evidence with example experiments |
+| Omics layers | Genomics, epigenomics, transcriptomics, proteomics, metabolomics, lipidomics and microbiome: biology, assays, data shape, sources of noise, standard workflow, tools and databases |
+| Instruments | How sequencers, single-cell platforms, methylation arrays, mass spectrometers, affinity assays and NMR turn molecules into data |
+| File formats | Annotated FASTQ, SAM/BAM, CRAM, VCF, BED and AnnData records, and a SAM FLAG decoder |
+| Glossary | Searchable definitions of common terms |
+| Self-check quiz | Ten questions with explanations |
 
-## Repository layout
+## About the files in this repository
 
-```
-index.html        # built, self-contained page (deploy this file)
-src/shell.html    # markup and CSS, with /*DATA*/ and /*APP*/ placeholders
-src/data.js       # all content: REFS, LAYERS, METHODS, GLOSSARY, ROADMAP, QUIZ, FORMATS
-src/app.js        # routing and interactive components (no dependencies)
-build.py          # inlines src/data.js and src/app.js into index.html
-```
+- `index.html` is the website itself. It is a single self-contained file, and it is the only file GitHub Pages needs to show the site.
+- `src/` holds the editable pieces the website is made from: the text and references (`data.js`), the page layout (`shell.html`) and the interactive features (`app.js`).
+- `build.py` is a small helper that combines the files in `src/` into `index.html`.
 
-To edit content, change `src/data.js`, then rebuild:
+You only need `src/` and `build.py` if you want to change the content. To do that, edit the files in `src/`, run `python3 build.py`, and upload the new `index.html`.
 
-```bash
-python3 build.py
-```
+## Author
 
-## Deploy
-
-GitHub Pages: push to a repository, then Settings > Pages > Deploy from branch (root). Netlify: drag the folder into the Netlify dashboard, or connect the repository with no build command and publish directory `.`.
-
-The page has no external dependencies apart from Google Fonts, and falls back to system fonts offline.
-
-## Maintenance
-
-Tool versions, database URLs and kit specifications (for example array probe counts) change. Review `src/data.js` each term and update the "Content current to" line in `src/shell.html`.
+- Kianoosh Naghibzadeh, Toronto Metropolitan University
+- Email: kianoosh.naghibzadeh@torontomu.ca
+- LinkedIn: [linkedin.com/in/kianooshnaghibzadeh](https://www.linkedin.com/in/kianooshnaghibzadeh/)
