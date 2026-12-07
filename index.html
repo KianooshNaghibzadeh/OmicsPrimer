@@ -254,6 +254,10 @@ ol.boxrefs li.flash, .story-refs li.flash { background: #fff3c4; }
 .ladder .ex .tag { margin-right: 4px; }
 .contact { font-size: .92rem; margin: 4px 0 0; }
 .contact span { color: var(--muted); margin: 0 6px; }
+.personas { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.subflow { font: 600 .8rem var(--f-body); text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin: 14px 0 8px; }
+.ladder .ex { font-size: .86rem; margin-top: 8px; }
+.ladder .ex .tag { margin-right: 4px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -270,7 +274,7 @@ ol.boxrefs li.flash, .story-refs li.flash { background: #fff3c4; }
     <a href="#glossary"><small>04</small>Glossary</a>
     <a href="#quiz"><small>05</small>Self-check quiz</a>
   </nav>
-  <div class="aside-foot">Prepared by Kianoosh Naghibzadeh, QuantOmics, Toronto Metropolitan University. Content current to December 2026.</div>
+  <div class="aside-foot">Prepared by Kianoosh Naghibzadeh (Toronto Metropolitan University, QuantOmics, SickKids). Last update: December 2026.</div>
 </aside>
 <main id="main">
 
@@ -278,7 +282,7 @@ ol.boxrefs li.flash, .story-refs li.flash { background: #fff3c4; }
 <section class="view" id="v-home">
   <div class="hero">
     <div class="prose">
-      <h1>A friendly guide to omics, for people who think in matrices</h1>
+      <h1>An introduction to omics, from genes to data</h1>
       <p class="lede">Picture your first week on a multi-omics project. Someone hands you a table with 200 rows and 60,000 columns, calls it "the data", and asks you to find a biomarker. You can fit a model in an afternoon. What nobody tells you is that each column is a molecule with a life story, each row is a person whose sample sat on a bench for a certain number of minutes, and the instrument that produced the numbers has its own habits.</p>
       <p>This guide is the story behind that table. It starts with the big picture, how a gene becomes a function, and then follows each molecule in turn: what it is, how an instrument measures it, and what the resulting data look like. By the end you should be able to read an omics paper with a critical eye, talk comfortably with a wet-lab collaborator, and ask the right questions before you train anything.</p>
     </div>
@@ -296,12 +300,13 @@ ol.boxrefs li.flash, .story-refs li.flash { background: #fff3c4; }
 
   <section>
     <h2>Who this guide is for</h2>
-    <p class="prose">QuantOmics brings together people who build quantum sensors, people who write pipelines and people who train models, all working toward the same clinical questions (<a href="https://quantomics.netlify.app/" target="_blank" rel="noopener">QuantOmics</a>). Most of us are experts in one corner of that chain. This guide is for anyone who wants to be comfortable in the biological corner. Find yourself below.</p>
-    <div class="grid4 personas">
+    <p class="prose">QuantOmics brings together biologists and clinicians who design experiments and collect samples, people who build quantum sensors, people who write pipelines and people who train models, all working toward the same biological and clinical questions (<a href="https://quantomics.netlify.app/" target="_blank" rel="noopener">QuantOmics</a>). Most of us are experts in one part of that chain. This guide connects those parts: it gives computational and engineering colleagues the biology behind the data, and gives biologists a view of how their samples become data and models. Find yourself below.</p>
+    <div class="personas">
       <div class="card"><h3>You trained in computer science or machine learning</h3><p>You know models, losses and validation. You will learn what each number in an omics table represents biologically and where its noise comes from.</p><p class="go">Start with <a href="#story">the story</a>, then <a href="#layers">the layers</a>.</p></div>
       <div class="card"><h3>You build sensors, devices or electronics</h3><p>You know signals, calibration and detection limits. You will learn how existing omics instruments work, so you can see where a new sensor fits and how it will be judged.</p><p class="go">Start with <a href="#instruments">Instruments</a>, then <a href="#layer-proteomics">proteomics</a>.</p></div>
       <div class="card"><h3>You are a PI or postdoc planning a project</h3><p>You want to scope a study that is feasible and reviewable. You will find the vocabulary, the measurement options and the common pitfalls of each layer in one place.</p><p class="go">Start with <a href="#layers">the layers</a> and the <a href="#quiz">quiz</a>.</p></div>
       <div class="card"><h3>You are a new trainee joining the program</h3><p>You may not know yet which corner you will end up in. You will get a map of the whole field and the vocabulary to follow lab meetings from the start.</p><p class="go">Start with <a href="#story">the story</a>, then the <a href="#glossary">glossary</a>.</p></div>
+      <div class="card"><h3>You are a biologist or clinician</h3><p>You know the samples, the experiments and the disease questions. You will see how each type of sample becomes data, which instruments and tools are used, and the vocabulary your computational colleagues use.</p><p class="go">Start with <a href="#instruments">Instruments</a>, then <a href="#formats">File formats</a>.</p></div>
     </div>
   </section>
 
@@ -326,8 +331,8 @@ ol.boxrefs li.flash, .story-refs li.flash { background: #fff3c4; }
     <div>
       <h3>Why I made this</h3>
       <p>Hi, I am Kianoosh. I came to QuantOmics from cell and molecular biology and then bioinformatics, and most of you came from different backgrounds to solve biological questions. In our meetings I noticed that we often talk past each other: one side says "the data", the other side thinks of the samples, the reagents and the instrument behind it.</p>
-      <p>This guide is my attempt to close that gap. It is not a textbook. It covers what I think you need to model omics data responsibly and to have a comfortable conversation with a wet-lab collaborator. If something is unclear or wrong, please tell me. I would much rather fix it than have it mislead anyone.</p>
-      <p class="sign">Kianoosh Naghibzadeh, PhD student, QuantOmics, TMU</p>
+      <p>This guide is my attempt to close that gap. It is not a textbook. It covers what I think you need to model omics data responsibly and to have a comfortable conversation with a wet-lab collaborator. Feel free to contact me if you have any questions, or any feedback on how the website could be improved or made more useful.</p>
+      <p class="sign">Kianoosh Naghibzadeh, PhD student, Toronto Metropolitan University (TMU), QuantOmics, and The Hospital for Sick Children (SickKids)</p>
       <p class="contact">Email: <a href="mailto:kianoosh.naghibzadeh@torontomu.ca">kianoosh.naghibzadeh@torontomu.ca</a> <span aria-hidden="true">&middot;</span> <a href="https://www.linkedin.com/in/kianooshnaghibzadeh/" target="_blank" rel="noopener">LinkedIn</a></p>
     </div>
   </section>
@@ -335,7 +340,7 @@ ol.boxrefs li.flash, .story-refs li.flash { background: #fff3c4; }
   <section id="story" class="view">
     <div class="prose">
       <h2>The story of a cell</h2>
-      <p>We start with the big picture, then follow the chain from DNA to lipids one chapter at a time. Numbers in square brackets link to the references at the end of each chapter.</p>
+      <p>We start with the big picture, then follow the chain from DNA to lipids one chapter at a time.</p>
     </div>
 
     <article class="card chapter">
@@ -346,7 +351,6 @@ ol.boxrefs li.flash, .story-refs li.flash { background: #fff3c4; }
         <p>Take insulin as one complete example. The <em>INS</em> gene on chromosome 11 is transcribed and translated in pancreatic beta cells into a precursor protein that is processed into the hormone insulin.<sup class="cite">[<a class="citelink" href="#r-ch1-3">3</a>]</sup> Insulin binds its receptor on muscle, fat and liver cells and switches on the uptake of glucose and the synthesis and storage of lipids.<sup class="cite">[<a class="citelink" href="#r-ch1-4">4</a>]</sup> Gene, RNA, protein, metabolite, lipid: one chain from DNA to a function you can measure in blood.</p>
         <p>Every omics layer in this guide measures one link in that chain. The map below shows the links, and the following chapters walk along them in order. Click any box to open its layer page.</p>
         <div class="diagram"><svg id="dogma" viewBox="0 0 820 165" role="img" aria-label="Information flow from chromatin and DNA to RNA, protein, metabolites and lipids"></svg></div>
-        <p class="small">Arrows show the main direction of information flow; real cells also loop back, for example when metabolites regulate enzymes. Chromatin points at the transcription step because it regulates which genes can be read; it does not change the DNA sequence.</p>
         
         <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ch1-1">Crick (1970). Nature 227:561. <a href="https://doi.org/10.1038/227561a0" target="_blank" rel="noopener">doi.org/10.1038/227561a0</a></li><li id="r-ch1-2">Aebersold & Mann (2016). Nature 537:347. <a href="https://doi.org/10.1038/nature19949" target="_blank" rel="noopener">doi.org/10.1038/nature19949</a></li><li id="r-ch1-3">UniProt Consortium. Insulin, human, entry P01308. <a href="https://www.uniprot.org/uniprotkb/P01308/entry" target="_blank" rel="noopener">www.uniprot.org/uniprotkb/P01308/entry</a></li><li id="r-ch1-4">Saltiel & Kahn (2001). Nature 414:799. <a href="https://doi.org/10.1038/414799a" target="_blank" rel="noopener">doi.org/10.1038/414799a</a></li></ol></div>
       </div>
@@ -357,9 +361,10 @@ ol.boxrefs li.flash, .story-refs li.flash { background: #fff3c4; }
       <div>
         <h3>The instruction manual</h3>
         <p>Almost every cell in the body carries the same genome, written in DNA with four chemical letters: A, C, G and T.<sup class="cite">[<a class="citelink" href="#r-ch2-1">1</a>]</sup> The first complete, gap-free human genome sequence is about 3.06 billion letters long.<sup class="cite">[<a class="citelink" href="#r-ch2-2">2</a>]</sup> It is organised into 23 pairs of chromosomes, one set inherited from each parent, and less than 2% of the sequence codes for protein.<sup class="cite">[<a class="citelink" href="#r-ch2-1">1</a>]</sup></p>
-        <p>Any two genomes differ at roughly 4 to 5 million positions, and most of these differences have little or no effect.<sup class="cite">[<a class="citelink" href="#r-ch2-3">3</a>]</sup> Tumours acquire additional somatic mutations, which is why cancer genomics compares tumour DNA with normal DNA from the same person.<sup class="cite">[<a class="citelink" href="#r-ch2-4">4</a>]</sup></p>
+        <p>Any difference between a person's DNA and the reference genome is called a variant; common variants (found in more than 1% of people) are often called polymorphisms, while the term mutation is usually reserved for rare or newly acquired changes.<sup class="cite">[<a class="citelink" href="#r-ch2-3">3</a>]</sup> Variants range from single-letter changes (single-nucleotide variants) and short insertions or deletions to large structural variants that delete, duplicate or move whole segments of DNA.<sup class="cite">[<a class="citelink" href="#r-ch2-4">4</a>]</sup> Germline variants are inherited from the parents and present in every cell, whereas somatic mutations arise during life in a subset of cells.<sup class="cite">[<a class="citelink" href="#r-ch2-5">5</a>, <a class="citelink" href="#r-ch2-3">3</a>]</sup></p>
+        <p>A typical human genome differs from the reference genome at about 4.1 to 5.0 million sites, and only a small fraction of these are likely to alter gene function.<sup class="cite">[<a class="citelink" href="#r-ch2-4">4</a>]</sup> Tumours acquire additional somatic mutations, which is why cancer genomics compares tumour DNA with normal DNA from the same person.<sup class="cite">[<a class="citelink" href="#r-ch2-5">5</a>]</sup></p>
         <p class="measured">Measured by <a href="#layer-genomics">genomics</a>.</p>
-        <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ch2-1">Lander et al. (2001). Nature 409:860. <a href="https://doi.org/10.1038/35057062" target="_blank" rel="noopener">doi.org/10.1038/35057062</a></li><li id="r-ch2-2">Nurk et al. (2022). Science 376:44. <a href="https://doi.org/10.1126/science.abj6987" target="_blank" rel="noopener">doi.org/10.1126/science.abj6987</a></li><li id="r-ch2-3">1000 Genomes Project Consortium (2015). Nature 526:68. <a href="https://doi.org/10.1038/nature15393" target="_blank" rel="noopener">doi.org/10.1038/nature15393</a></li><li id="r-ch2-4">Stratton et al. (2009). Nature 458:719. <a href="https://doi.org/10.1038/nature07943" target="_blank" rel="noopener">doi.org/10.1038/nature07943</a></li></ol></div>
+        <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ch2-1">Lander et al. (2001). Nature 409:860. <a href="https://doi.org/10.1038/35057062" target="_blank" rel="noopener">doi.org/10.1038/35057062</a></li><li id="r-ch2-2">Nurk et al. (2022). Science 376:44. <a href="https://doi.org/10.1126/science.abj6987" target="_blank" rel="noopener">doi.org/10.1126/science.abj6987</a></li><li id="r-ch2-3">Karki et al. (2015). BMC Med Genomics 8:37. <a href="https://doi.org/10.1186/s12920-015-0115-z" target="_blank" rel="noopener">doi.org/10.1186/s12920-015-0115-z</a></li><li id="r-ch2-4">1000 Genomes Project Consortium (2015). Nature 526:68. <a href="https://doi.org/10.1038/nature15393" target="_blank" rel="noopener">doi.org/10.1038/nature15393</a></li><li id="r-ch2-5">Stratton et al. (2009). Nature 458:719. <a href="https://doi.org/10.1038/nature07943" target="_blank" rel="noopener">doi.org/10.1038/nature07943</a></li></ol></div>
       </div>
     </article>
 
@@ -452,13 +457,13 @@ ol.boxrefs li.flash, .story-refs li.flash { background: #fff3c4; }
   <section class="card" id="evidence">
     <h2>Which kind of evidence is this?</h2>
     <p class="prose">Biologists will often ask this first, so it helps to ask it yourself. A result can come from four different settings, and a claim made in one does not automatically carry over to the next. A predicted binding score is not yet an immune response, and a correlation in a cohort is not yet a mechanism.</p>
-<div class="ladder"><div><b>In silico</b><p>Computational prediction or analysis of existing data.</p><p class="ex"><span class="tag">Example experiment</span> Predicting whether a missense variant damages a protein with Ensembl VEP, or training a classifier on public RNA-seq data.<sup class="cite">[<a class="citelink" href="#r-ev-1">1</a>, <a class="citelink" href="#r-ev-2">2</a>]</sup></p><p class="ex"><span class="tag bad">Watch out</span> A prediction is a hypothesis: it has to be tested experimentally before it counts as a biological finding.<sup class="cite">[<a class="citelink" href="#r-ev-3">3</a>]</sup></p></div><div><b>In vitro</b><p>Experiments in cell lines, organoids or purified molecules.</p><p class="ex"><span class="tag">Example experiment</span> Knocking down a gene with siRNA in a cultured cell line and counting viable cells to test whether it affects proliferation.<sup class="cite">[<a class="citelink" href="#r-ev-4">4</a>]</sup></p><p class="ex"><span class="tag bad">Watch out</span> Cancer cell lines evolve genetically and transcriptionally in culture, so different stocks of the same line can respond differently.<sup class="cite">[<a class="citelink" href="#r-ev-5">5</a>]</sup></p></div><div><b>In vivo</b><p>Experiments in living animals, or measurements in human tissue.</p><p class="ex"><span class="tag">Example experiment</span> Testing a gene or treatment in a mouse model, where immune, metabolic and tissue context are present.<sup class="cite">[<a class="citelink" href="#r-ev-6">6</a>]</sup></p><p class="ex"><span class="tag bad">Watch out</span> Mouse and human immune systems differ in important ways, so results do not always transfer to people.<sup class="cite">[<a class="citelink" href="#r-ev-6">6</a>]</sup></p></div><div><b>Clinical</b><p>Studies of patients or population cohorts, from observational studies to randomised trials.</p><p class="ex"><span class="tag">Example experiment</span> Measuring thousands of plasma proteins and genotypes in a large cohort to find genetic and disease associations.<sup class="cite">[<a class="citelink" href="#r-ev-7">7</a>]</sup></p><p class="ex"><span class="tag bad">Watch out</span> Cohort associations can be confounded by technical batches and by sample handling, so design and covariates matter.<sup class="cite">[<a class="citelink" href="#r-ev-8">8</a>]</sup></p></div></div><div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ev-1">McLaren et al. (2016). Genome Biol 17:122. <a href="https://doi.org/10.1186/s13059-016-0974-4" target="_blank" rel="noopener">doi.org/10.1186/s13059-016-0974-4</a></li><li id="r-ev-2">Conesa et al. (2016). Genome Biol 17:13. <a href="https://doi.org/10.1186/s13059-016-0881-8" target="_blank" rel="noopener">doi.org/10.1186/s13059-016-0881-8</a></li><li id="r-ev-3">Hasin, Seldin & Lusis (2017). Genome Biol 18:83. <a href="https://doi.org/10.1186/s13059-017-1215-1" target="_blank" rel="noopener">doi.org/10.1186/s13059-017-1215-1</a></li><li id="r-ev-4">Tani et al. (2012). Genome Res 22:947. <a href="https://doi.org/10.1101/gr.130559.111" target="_blank" rel="noopener">doi.org/10.1101/gr.130559.111</a></li><li id="r-ev-5">Ben-David et al. (2018). Nature 560:325. <a href="https://doi.org/10.1038/s41586-018-0409-3" target="_blank" rel="noopener">doi.org/10.1038/s41586-018-0409-3</a></li><li id="r-ev-6">Mestas & Hughes (2004). J Immunol 172:2731. <a href="https://pubmed.ncbi.nlm.nih.gov/14978070/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/14978070/</a></li><li id="r-ev-7">Sun et al. (2018). Nature 558:73. <a href="https://doi.org/10.1038/s41586-018-0175-2" target="_blank" rel="noopener">doi.org/10.1038/s41586-018-0175-2</a></li><li id="r-ev-8">Leek et al. (2010). Nat Rev Genet 11:733. <a href="https://doi.org/10.1038/nrg2825" target="_blank" rel="noopener">doi.org/10.1038/nrg2825</a></li></ol></div>
+<div class="ladder"><div><b>In silico</b><p>Computational experiments on existing data, for example predicting whether a missense variant damages a protein, or training a classifier on public RNA-seq data.<sup class="cite">[<a class="citelink" href="#r-ev-1">1</a>, <a class="citelink" href="#r-ev-2">2</a>]</sup></p></div><div><b>In vitro</b><p>Laboratory experiments in cell lines, organoids or purified molecules, for example knocking down a gene with siRNA in a cultured cell line and counting viable cells.<sup class="cite">[<a class="citelink" href="#r-ev-3">3</a>]</sup></p></div><div><b>In vivo</b><p>Experiments in living organisms, such as mouse models, or measurements in human tissue.<sup class="cite">[<a class="citelink" href="#r-ev-4">4</a>]</sup></p></div><div><b>Clinical</b><p>Studies in patients or population cohorts, from observational studies to randomised trials, for example measuring thousands of plasma proteins and genotypes in a large cohort to find disease associations.<sup class="cite">[<a class="citelink" href="#r-ev-5">5</a>]</sup></p></div></div><div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ev-1">McLaren et al. (2016). Genome Biol 17:122. <a href="https://doi.org/10.1186/s13059-016-0974-4" target="_blank" rel="noopener">doi.org/10.1186/s13059-016-0974-4</a></li><li id="r-ev-2">Conesa et al. (2016). Genome Biol 17:13. <a href="https://doi.org/10.1186/s13059-016-0881-8" target="_blank" rel="noopener">doi.org/10.1186/s13059-016-0881-8</a></li><li id="r-ev-3">Tani et al. (2012). Genome Res 22:947. <a href="https://doi.org/10.1101/gr.130559.111" target="_blank" rel="noopener">doi.org/10.1101/gr.130559.111</a></li><li id="r-ev-4">Mestas & Hughes (2004). J Immunol 172:2731. <a href="https://pubmed.ncbi.nlm.nih.gov/14978070/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/14978070/</a></li><li id="r-ev-5">Sun et al. (2018). Nature 558:73. <a href="https://doi.org/10.1038/s41586-018-0175-2" target="_blank" rel="noopener">doi.org/10.1038/s41586-018-0175-2</a></li></ol></div>
   </section>
 </section>
 
 <!-- 01 LAYERS -->
 <section class="view" id="v-layers" hidden>
-  <div class="prose"><h1>Omics layers</h1><p class="lede">Pick a layer to meet it properly. Every page has the same shape, so you can compare them side by side: a plain-words summary, the biology, how it is measured, what the data look like, where noise creeps in, and which tools people actually use.</p></div>
+  <div class="prose"><h1>Omics layers</h1><p class="lede">Pick a layer to meet it properly. Every page has the same shape, so you can compare them side by side: a plain-words summary, the biology, example assays, file formats, the standard workflow, and the tools and databases people actually use.</p></div>
   <div class="tabs" id="layer-tabs" role="group" aria-label="Choose an omics layer"></div>
   <div id="layer-body" class="view"></div>
   <section class="card"><h3>All layers at a glance</h3><div class="tablewrap"><table id="layer-matrix"></table></div></section>
@@ -470,17 +475,17 @@ ol.boxrefs li.flash, .story-refs li.flash { background: #fff3c4; }
   <div class="chain" aria-label="Measurement chain">
     <span>Sample</span><span>Preparation</span><span>Instrument</span><span>Raw signal</span><span>Processing</span><span>Data matrix</span>
   </div>
-  <section class="card"><h3>At a glance</h3><p class="small">Details and references for each instrument are in the boxes below.</p><div class="tablewrap"><table><thead><tr><th>Instrument</th><th>Main layers</th><th>Raw output</th></tr></thead><tbody><tr><th scope="row">Short-read sequencing (Illumina)</th><td>Genomics, epigenomics (bisulfite, ATAC, ChIP), transcriptomics</td><td>FASTQ files of reads with Phred qualities, then BAM or CRAM files after alignment.</td></tr><tr><th scope="row">Nanopore sequencing (Oxford Nanopore)</th><td>Genomics, epigenomics (native methylation), long-read transcriptomics</td><td>Raw signal files (POD5 or FAST5), then FASTQ or BAM files, with modification calls stored as BAM tags.</td></tr><tr><th scope="row">HiFi long-read sequencing (PacBio)</th><td>Genomics (structural variants, phasing), isoform sequencing</td><td>BAM files of HiFi reads.</td></tr><tr><th scope="row">Droplet single-cell sequencing (10x Genomics)</th><td>Single-cell transcriptomics, multiome (RNA and ATAC)</td><td>FASTQ files, then a sparse count matrix and AnnData or Seurat objects.</td></tr><tr><th scope="row">Methylation arrays (Illumina EPIC)</th><td>Epigenomics (DNA methylation)</td><td>IDAT files with red and green intensities, processed into beta values between 0 and 1.</td></tr><tr><th scope="row">Liquid chromatography-mass spectrometry (LC-MS/MS)</th><td>Proteomics, metabolomics, lipidomics</td><td>Vendor RAW files, converted to mzML, then tables of intensities per feature, peptide or protein.</td></tr><tr><th scope="row">Affinity proteomics (Olink, SomaScan)</th><td>Targeted proteomics in plasma and serum</td><td>Relative, platform-specific values for each protein, derived from qPCR or sequencing counts (Olink) or array fluorescence (SomaScan).</td></tr><tr><th scope="row">Nuclear magnetic resonance (NMR)</th><td>Metabolomics</td><td>Free induction decays, processed into spectra and concentration tables.</td></tr></tbody></table></div></section>
+  <section class="card"><h3>At a glance</h3><p class="small">Details and references for each instrument are in the boxes below.</p><div class="tablewrap"><table><thead><tr><th>Instrument</th><th>Main layers</th><th>Raw output</th></tr></thead><tbody><tr><th scope="row">Short-read (shotgun) sequencing (Illumina)</th><td>Genomics, epigenomics (bisulfite, ATAC, ChIP), transcriptomics</td><td>FASTQ files of reads with Phred qualities, then BAM or CRAM files after alignment.</td></tr><tr><th scope="row">Nanopore sequencing (Oxford Nanopore)</th><td>Genomics, epigenomics (native methylation), long-read transcriptomics</td><td>Raw signal files (POD5 or FAST5), then FASTQ or BAM files, with modification calls stored as BAM tags.</td></tr><tr><th scope="row">HiFi long-read sequencing (PacBio)</th><td>Genomics (structural variants, phasing), isoform sequencing</td><td>BAM files of HiFi reads.</td></tr><tr><th scope="row">Droplet single-cell sequencing (10x Genomics)</th><td>Single-cell transcriptomics, multiome (RNA and ATAC)</td><td>FASTQ files, then a sparse count matrix and AnnData or Seurat objects.</td></tr><tr><th scope="row">Methylation arrays (Illumina EPIC)</th><td>Epigenomics (DNA methylation)</td><td>IDAT files with red and green intensities, processed into beta values between 0 and 1.</td></tr><tr><th scope="row">Liquid chromatography-mass spectrometry (LC-MS/MS)</th><td>Proteomics, metabolomics, lipidomics</td><td>Vendor RAW files, converted to mzML, then tables of intensities per feature, peptide or protein.</td></tr><tr><th scope="row">Affinity proteomics (Olink, SomaScan)</th><td>Targeted proteomics in plasma and serum</td><td>Relative, platform-specific values for each protein, derived from qPCR or sequencing counts (Olink) or array fluorescence (SomaScan).</td></tr><tr><th scope="row">Nuclear magnetic resonance (NMR)</th><td>Metabolomics</td><td>Free induction decays, processed into spectra and concentration tables.</td></tr></tbody></table></div></section>
 
   <article class="card instrument">
-    <header><h3>Short-read sequencing (Illumina)</h3><p class="fam">Used for: Genomics, epigenomics (bisulfite, ATAC, ChIP), transcriptomics</p></header>
+    <header><h3>Short-read (shotgun) sequencing (Illumina)</h3><p class="fam">Used for: Genomics, epigenomics (bisulfite, ATAC, ChIP), transcriptomics</p></header>
     <h4>How it works</h4>
-    <ol class="steps"><li>DNA, or cDNA made from RNA, is fragmented and adapters are attached (library preparation).<sup class="cite">[<a class="citelink" href="#r-ins-illumina-1">1</a>]</sup></li><li>Single fragments bind to a glass flow cell and are copied in place into clusters of identical molecules.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-1">1</a>]</sup></li><li>Each cycle adds one fluorescently labelled nucleotide with a reversible terminator; the flow cell is imaged and the colour of each cluster gives the next base.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-1">1</a>]</sup></li><li>Software converts the images into base calls with a quality score for every base.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-1">1</a>, <a class="citelink" href="#r-ins-illumina-2">2</a>]</sup></li></ol>
+    <ol class="steps"><li>DNA, or cDNA made from RNA, is broken into random fragments and adapters are attached (library preparation); because the fragments are random, whole-genome sequencing this way is called shotgun sequencing.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-1">1</a>, <a class="citelink" href="#r-ins-illumina-2">2</a>]</sup></li><li>Single fragments bind to a glass flow cell and are copied in place into clusters of identical molecules.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-1">1</a>]</sup></li><li>Each cycle adds one fluorescently labelled nucleotide with a reversible terminator; the flow cell is imaged and the colour of each cluster gives the next base.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-1">1</a>]</sup></li><li>Software converts the images into base calls with a quality score for every base.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-1">1</a>, <a class="citelink" href="#r-ins-illumina-3">3</a>]</sup></li></ol>
     <div class="grid2">
-      <div><h4>What comes out</h4><p>FASTQ files of reads with Phred qualities, then BAM or CRAM files after alignment.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-3">3</a>, <a class="citelink" href="#r-ins-illumina-4">4</a>]</sup></p></div>
-      <div><h4>Where noise comes from</h4><ul><li>Base quality varies along the read and is reported as a Phred score for every base.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-2">2</a>, <a class="citelink" href="#r-ins-illumina-3">3</a>]</sup></li><li>Library amplification introduces PCR duplicates and GC-content bias.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-5">5</a>]</sup></li><li>Short reads map ambiguously in repeats and duplicated regions.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-6">6</a>]</sup></li></ul></div>
+      <div><h4>What comes out</h4><p>FASTQ files of reads with Phred qualities, then BAM or CRAM files after alignment.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-4">4</a>, <a class="citelink" href="#r-ins-illumina-5">5</a>]</sup></p></div>
+      <div><h4>Where noise comes from</h4><ul><li>Base quality varies along the read and is reported as a Phred score for every base.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-3">3</a>, <a class="citelink" href="#r-ins-illumina-4">4</a>]</sup></li><li>Library amplification introduces PCR duplicates and GC-content bias.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-6">6</a>]</sup></li><li>Short reads map ambiguously in repeats and duplicated regions.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-7">7</a>]</sup></li></ul></div>
     </div>
-    <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ins-illumina-1">Bentley et al. (2008). Nature 456:53. <a href="https://doi.org/10.1038/nature07517" target="_blank" rel="noopener">doi.org/10.1038/nature07517</a></li><li id="r-ins-illumina-2">Ewing & Green (1998). Genome Res 8:186. <a href="https://pubmed.ncbi.nlm.nih.gov/9521922/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/9521922/</a></li><li id="r-ins-illumina-3">Cock et al. (2010). Nucleic Acids Res 38:1767. <a href="https://doi.org/10.1093/nar/gkp1137" target="_blank" rel="noopener">doi.org/10.1093/nar/gkp1137</a></li><li id="r-ins-illumina-4">SAM/BAM and CRAM format specifications (GA4GH hts-specs). <a href="https://samtools.github.io/hts-specs/" target="_blank" rel="noopener">samtools.github.io/hts-specs/</a></li><li id="r-ins-illumina-5">Conesa et al. (2016). Genome Biol 17:13. <a href="https://doi.org/10.1186/s13059-016-0881-8" target="_blank" rel="noopener">doi.org/10.1186/s13059-016-0881-8</a></li><li id="r-ins-illumina-6">Treangen & Salzberg (2011). Nat Rev Genet 13:36. <a href="https://pubmed.ncbi.nlm.nih.gov/22124482/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/22124482/</a></li></ol></div>
+    <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ins-illumina-1">Bentley et al. (2008). Nature 456:53. <a href="https://doi.org/10.1038/nature07517" target="_blank" rel="noopener">doi.org/10.1038/nature07517</a></li><li id="r-ins-illumina-2">Lander et al. (2001). Nature 409:860. <a href="https://doi.org/10.1038/35057062" target="_blank" rel="noopener">doi.org/10.1038/35057062</a></li><li id="r-ins-illumina-3">Ewing & Green (1998). Genome Res 8:186. <a href="https://pubmed.ncbi.nlm.nih.gov/9521922/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/9521922/</a></li><li id="r-ins-illumina-4">Cock et al. (2010). Nucleic Acids Res 38:1767. <a href="https://doi.org/10.1093/nar/gkp1137" target="_blank" rel="noopener">doi.org/10.1093/nar/gkp1137</a></li><li id="r-ins-illumina-5">SAM/BAM and CRAM format specifications (GA4GH hts-specs). <a href="https://samtools.github.io/hts-specs/" target="_blank" rel="noopener">samtools.github.io/hts-specs/</a></li><li id="r-ins-illumina-6">Conesa et al. (2016). Genome Biol 17:13. <a href="https://doi.org/10.1186/s13059-016-0881-8" target="_blank" rel="noopener">doi.org/10.1186/s13059-016-0881-8</a></li><li id="r-ins-illumina-7">Treangen & Salzberg (2011). Nat Rev Genet 13:36. <a href="https://pubmed.ncbi.nlm.nih.gov/22124482/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/22124482/</a></li></ol></div>
   </article>
   <article class="card instrument">
     <header><h3>Nanopore sequencing (Oxford Nanopore)</h3><p class="fam">Used for: Genomics, epigenomics (native methylation), long-read transcriptomics</p></header>
@@ -589,7 +594,7 @@ ol.boxrefs li.flash, .story-refs li.flash { background: #fff3c4; }
 
 </main>
 </div>
-<script>/* OmicsPrimer 2 content model. Every cited sentence ends with [[key]] markers that resolve in CITES. */
+<script>/* OmicsPrimer content model. Every cited sentence ends with [[key]] markers that resolve in CITES. */
 
 const CITES = {
  "crick": {
@@ -1219,6 +1224,10 @@ const CITES = {
  "saltiel": {
   "t": "Saltiel & Kahn (2001). Nature 414:799.",
   "u": "https://doi.org/10.1038/414799a"
+ },
+ "karki": {
+  "t": "Karki et al. (2015). BMC Med Genomics 8:37.",
+  "u": "https://doi.org/10.1186/s12920-015-0115-z"
  }
 };
 
@@ -1228,18 +1237,13 @@ const LAYERS = [
   "name": "Genomics",
   "hue": "g",
   "plain": "Genomics reads the DNA sequence each person inherited, and the changes a tumour or other clone acquires later. [[lander,stratton]] It changes very little over a lifetime, which makes it a stable anchor for the other layers. [[hasin]]",
-  "ask": [
-   "Is this germline, somatic, or both? Is there a matched normal sample?",
-   "What is the tumour purity, and how was it estimated?",
-   "Which capture kit or panel was used, and which genome build were reads aligned to?"
-  ],
   "molecule": "DNA sequence (nuclear and mitochondrial genome)",
   "question": "Which heritable (germline) or acquired (somatic) sequence variants does this individual or tumour carry?",
   "biology": "Germline variants are inherited and present in every cell, whereas somatic variants arise during life in a subset of cells, such as a tumour. [[stratton]] In tumour sequencing, the fraction of reads carrying a somatic variant (the variant allele fraction) depends on tumour purity, ploidy and clonality. [[carter]] A typical human genome differs from the reference at about 4.1 to 5.0 million sites, most of them single-nucleotide variants and short insertions or deletions. [[g1k]]",
   "assays": [
    [
     "Whole-genome sequencing (WGS)",
-    "Short reads are sequenced across the whole genome, and an average depth of about 30x is a common target for germline variant calling. [[bentley]]"
+    "DNA is randomly fragmented and the fragments are sequenced as short reads across the whole genome (shotgun sequencing); an average depth of about 30x is a common target for germline variant calling. [[bentley,lander]]"
    ],
    [
     "Whole-exome and targeted panels",
@@ -1253,14 +1257,6 @@ const LAYERS = [
     "SNP genotyping arrays",
     "Arrays genotype hundreds of thousands to millions of predefined sites, and untyped variants are filled in by imputation against reference panels. [[marchini]]"
    ]
-  ],
-  "shape": "Genotypes form a samples x variants matrix with values 0, 1 or 2 (the number of alternative alleles), or variant allele fractions between 0 and 1 for somatic data. [[danecek2011]] Most variants are rare, so the matrix is very sparse. [[gnomad]]",
-  "noise": [
-   "Reads from repeats and segmental duplications map ambiguously. [[treangen]]",
-   "Alignment to a single reference genome favours reference alleles and misses sequence that is absent from the reference. [[ballouz]]",
-   "PCR and optical duplicates inflate apparent support for an allele, so they are marked before variant calling. [[mckenna]]",
-   "Tumour purity and ploidy distort variant allele fractions, so subclonal variants sit near the detection limit. [[carter,mutect]]",
-   "Population structure confounds association tests unless it is modelled, for example with principal components. [[price]]"
   ],
   "pipeline": [
    "Check read quality with FastQC and MultiQC. [[fastqc]]",
@@ -1313,22 +1309,16 @@ const LAYERS = [
     "https://portal.gdc.cancer.gov"
    ]
   ],
-  "formats": "FASTQ, BAM/CRAM, VCF/BCF, BED",
-  "cs": "A VCF file is effectively a sparse, typed matrix of variants by samples, with quality fields for every genotype. [[danecek2011]] Variant calling can be treated as classification: DeepVariant, for example, turns read pileups into images and classifies them with a convolutional neural network. [[poplin]]"
+  "formats": "FASTQ, BAM/CRAM, VCF/BCF, BED"
  },
  {
   "id": "epigenomics",
   "name": "Epigenomics",
   "hue": "e",
   "plain": "Epigenomics measures the chemical marks and packaging that decide which parts of the genome a cell can use. [[allis]] Two cells with identical DNA can look completely different here. [[roadmap]]",
-  "ask": [
-   "Which tissue or cell type is this, and how pure is it?",
-   "Array, bisulfite sequencing or native long-read calls?",
-   "Were samples processed on the same array plates or sequencing runs as the comparison group?"
-  ],
   "molecule": "Chemical marks on DNA and histones; chromatin accessibility and 3D conformation",
   "question": "Which regulatory regions are open, methylated or bound in this cell type and state?",
-  "biology": "Epigenetic state regulates which genes can be transcribed without changing the DNA sequence. [[allis]] Methylation of cytosines in CpG-rich promoters is generally associated with gene silencing. [[jones]] Accessible chromatin marks active promoters and enhancers, and histone modifications such as H3K27ac and H3K27me3 mark active and Polycomb-repressed regions. [[encode,roadmap]] Epigenomes are strongly cell-type specific. [[roadmap]]",
+  "biology": "Epigenetic marks on DNA and histones influence which genes are accessible to the transcription machinery, without changing the DNA sequence itself. [[allis]] Methylation of cytosines in CpG-rich promoters is generally associated with gene silencing. [[jones]] Accessible chromatin marks active promoters and enhancers, and histone modifications such as H3K27ac and H3K27me3 mark active and Polycomb-repressed regions. [[encode,roadmap]] Epigenomes are strongly cell-type specific. [[roadmap]]",
   "assays": [
    [
     "Methylation arrays (Illumina EPIC)",
@@ -1354,15 +1344,6 @@ const LAYERS = [
     "Hi-C",
     "Proximity ligation captures which genomic regions contact each other in three dimensions. [[lieberman]]"
    ]
-  ],
-  "shape": "Methylation data form a samples x CpG matrix of beta values between 0 and 1. [[du2010]] Accessibility data form cells or samples x peaks (or genomic bins) count matrices. [[chen2019]]",
-  "noise": [
-   "Cell-type composition is the dominant confounder in bulk methylation data and can be estimated with reference-based deconvolution. [[houseman]]",
-   "Beta values are heteroscedastic near 0 and 1, so M-values (log2 of beta divided by 1 minus beta) are preferred for linear models. [[du2010]]",
-   "Array probes can cross-hybridise or overlap SNPs, which produces artefactual signal that should be masked. [[sesame]]",
-   "The two probe designs on Illumina arrays (type I and type II) have different value distributions and need normalisation. [[teschendorff]]",
-   "Single-cell ATAC data are extremely sparse and close to binary. [[chen2019]]",
-   "ChIP-seq quality depends on antibody specificity and is assessed with metrics such as FRiP and strand cross-correlation. [[landt]]"
   ],
   "pipeline": [
    "Arrays: import IDAT files and normalise with minfi or SeSAMe. [[minfi,sesame]]",
@@ -1415,19 +1396,13 @@ const LAYERS = [
     "https://www.ncbi.nlm.nih.gov/geo/"
    ]
   ],
-  "formats": "IDAT, BAM, bedGraph, bigWig, narrowPeak, fragments.tsv.gz, .hic / .cool",
-  "cs": "Peaks, CpG sites and genes are all stored as intervals on genomic coordinates, for example in BED files, so interval overlap is the core join operation of the field. [[ucscbed]]"
+  "formats": "IDAT, BAM, bedGraph, bigWig, narrowPeak, fragments.tsv.gz, .hic / .cool"
  },
  {
   "id": "transcriptomics",
   "name": "Transcriptomics",
   "hue": "t",
   "plain": "Transcriptomics counts the RNA messages a cell is producing at the moment of sampling. [[conesa]] It is the most widely used dynamic readout, but RNA levels only partly predict protein levels. [[liu]]",
-  "ask": [
-   "How many biological replicates per group, and how were samples assigned to batches?",
-   "What were the RNA quality scores (RIN), and was it poly(A) or rRNA depletion?",
-   "For single-cell: how many donors, and were cells or nuclei captured?"
-  ],
   "molecule": "RNA transcripts (mRNA, lncRNA, small RNA)",
   "question": "Which genes and isoforms are being expressed, in which cells, and how does this change between conditions?",
   "biology": "Transcription converts DNA into RNA, and the amount of each RNA reflects both its synthesis and its degradation. [[yang]] RNA is the most commonly profiled dynamic layer because sequencing can measure all genes at once. [[conesa]] mRNA levels explain much, but not all, of the variation in protein levels, because translation and protein turnover are regulated separately. [[liu,li2014]]",
@@ -1449,22 +1424,7 @@ const LAYERS = [
     "Full-length transcripts sequenced on nanopore or PacBio reveal isoforms directly. [[glinos]]"
    ]
   ],
-  "shape": "Data form samples or cells x genes matrices of non-negative integer counts, covering about 20,000 protein-coding genes and many non-coding genes. [[frankish]] Single-cell matrices are highly sparse. [[heumos]]",
-  "noise": [
-   "Counts are overdispersed relative to a Poisson model and are usually modelled with a negative binomial distribution, Var(Y) = mu + alpha mu^2. [[deseq2,edger]]",
-   "Library size and composition differ between samples, so size factors (DESeq2 median-of-ratios, edgeR TMM) are used instead of raw counts. [[deseq2,edger]]",
-   "Single-cell data contain ambient RNA, doublets and low-quality cells with a high mitochondrial read fraction. [[heumos,wolock,ilicic]]",
-   "Batch is often confounded with condition when samples are not randomised across processing runs. [[leek2010]]",
-   "Treating cells from the same donor as independent replicates inflates false positives, and aggregating to pseudobulk per donor avoids this. [[squair]]"
-  ],
-  "pipeline": [
-   "Check read quality with FastQC and MultiQC. [[fastqc]]",
-   "Quantify by alignment with STAR, or by pseudo-alignment with salmon or kallisto. [[star,salmon,kallisto]]",
-   "Normalise and estimate dispersions. [[deseq2]]",
-   "Test for differential expression with DESeq2, edgeR or limma-voom. [[deseq2,edger,voom]]",
-   "Test gene sets, for example with GSEA and MSigDB. [[gsea,msigdb]]",
-   "Single-cell: filter, normalise, select features, reduce dimensions, cluster and annotate with Scanpy, Seurat or scvi-tools. [[scanpy,seurat,scvi]]"
-  ],
+  "pipeline": null,
   "tools": [
    [
     "STAR",
@@ -1518,53 +1478,56 @@ const LAYERS = [
    ]
   ],
   "formats": "FASTQ, BAM, counts matrix (TSV), Matrix Market (.mtx), .h5ad (AnnData), .rds (Seurat)",
-  "cs": "A single-cell dataset is a sparse count matrix plus a cell-cell nearest-neighbour graph built on a low-dimensional embedding. [[scanpy]] Clusters are hypotheses, and how many you find depends on a resolution parameter that you choose. [[heumos]]"
+  "pipelines": [
+   [
+    "Bulk RNA-seq",
+    [
+     "Check read quality with FastQC and MultiQC. [[fastqc]]",
+     "Quantify genes by alignment with STAR, or by pseudo-alignment with salmon or kallisto. [[star,salmon,kallisto]]",
+     "Normalise for library size and estimate dispersions. [[deseq2]]",
+     "Test for differential expression with DESeq2, edgeR or limma-voom. [[deseq2,edger,voom]]",
+     "Test gene sets, for example with GSEA and MSigDB. [[gsea,msigdb]]"
+    ]
+   ],
+   [
+    "Single-cell RNA-seq",
+    [
+     "Turn raw reads into a cell x gene count matrix using cell barcodes and UMIs. [[zheng]]",
+     "Remove low-quality cells (for example with a high mitochondrial read fraction) and doublets. [[ilicic,wolock]]",
+     "Normalise counts and select highly variable genes. [[heumos]]",
+     "Integrate batches or samples if needed, for example with scVI. [[scvi]]",
+     "Reduce dimensions, build a neighbour graph and cluster cells with Scanpy or Seurat. [[scanpy,seurat]]",
+     "Annotate cell types from marker genes or reference atlases. [[heumos]]",
+     "Compare conditions per cell type by aggregating counts per donor (pseudobulk). [[squair]]"
+    ]
+   ]
+  ]
  },
  {
   "id": "proteomics",
   "name": "Proteomics",
   "hue": "p",
   "plain": "Proteomics identifies and quantifies the proteins themselves, the molecules that carry out most cellular functions and that most drugs act on. [[aeb2016,santos]]",
-  "ask": [
-   "Was acquisition DDA, DIA or TMT, and how many runs per batch?",
-   "How were missing values handled before I received the table?",
-   "For plasma: was depletion of abundant proteins performed?"
-  ],
   "molecule": "Proteins, peptides and their post-translational modifications (PTMs)",
   "question": "Which proteins and modified forms are present, at what abundance, and how do they change?",
   "biology": "Proteins are the main functional molecules of the cell, and their abundance and activity are shaped by translation, degradation and post-translational modifications such as phosphorylation. [[aeb2016,aeb2018]] Plasma protein concentrations span more than 10 orders of magnitude, from albumin to low-abundance signalling proteins, which limits how deeply plasma can be measured. [[anderson]]",
   "assays": [
    [
-    "Bottom-up LC-MS/MS, DDA",
-    "Proteins are digested with trypsin, peptides are separated by liquid chromatography, and the most intense precursor ions are selected for fragmentation. [[aeb2003,ludwig]]"
-   ],
-   [
-    "Bottom-up LC-MS/MS, DIA",
-    "All precursors in successive m/z windows are fragmented, which gives more reproducible quantification and fewer missing values than DDA. [[ludwig]]"
-   ],
-   [
-    "Isobaric labelling (TMT)",
-    "Isobaric tags multiplex up to 18 samples in one run, and co-isolated peptides cause ratio compression. [[tmt18,ting]]"
+    "LC-MS/MS (mass spectrometry)",
+    "Proteins are digested with trypsin, the peptides are separated by liquid chromatography and measured in the mass spectrometer, either by selecting the most intense ions for fragmentation (data-dependent acquisition, DDA) or by fragmenting all ions in successive m/z windows (data-independent acquisition, DIA). [[aeb2003,ludwig]]"
    ],
    [
     "Affinity proteomics",
-    "Olink (proximity extension) and SomaScan (aptamers) measure predefined proteins at high throughput in plasma. [[assarsson,gold]]"
+    "Olink (proximity extension with paired antibodies) and SomaScan (modified aptamers) measure predefined proteins at high throughput in plasma or serum. [[assarsson,gold]]"
    ]
-  ],
-  "shape": "Data form a samples x protein groups matrix of log intensities, and deep cell-line proteomes reach about 10,000 proteins. [[bekker]] Missing values are common. [[lazar]]",
-  "noise": [
-   "Missing values are often missing not at random, because low-abundance proteins fall below detection, and the choice of imputation changes the results. [[lazar]]",
-   "Peptides shared between proteins make protein inference ambiguous, so results are reported as protein groups. [[nesv]]",
-   "Identification errors are controlled with a target-decoy false discovery rate, usually 1%. [[elias]]",
-   "Run-order drift and sample preparation batches add technical variation that must be designed around. [[leek2010]]",
-   "Affinity assays measure binding, and protein-altering variants can change binding and mimic differences in abundance. [[sun2018]]"
   ],
   "pipeline": [
    "Convert raw spectra to mzML with ProteoWizard. [[pwiz]]",
    "Search and quantify with MaxQuant, FragPipe (MSFragger) or DIA-NN. [[maxquant,msfragger,diann]]",
    "Control the false discovery rate and infer proteins. [[elias,nesv]]",
    "Normalise and handle missing values according to their mechanism. [[lazar]]",
-   "Test for differential abundance, for example with MSstats. [[msstats]]"
+   "Test for differential abundance, for example with MSstats. [[msstats]]",
+   "Affinity platforms (Olink, SomaScan) report normalised relative values per protein, which go to the same statistical testing after checks for plate and batch effects. [[assarsson,gold]]"
   ],
   "tools": [
    [
@@ -1606,19 +1569,13 @@ const LAYERS = [
     "https://alphafold.ebi.ac.uk"
    ]
   ],
-  "formats": "Vendor RAW, mzML, mzIdentML, mzTab, search-engine TSV reports",
-  "cs": "Peptide identification is a search and ranking problem: observed fragment spectra are scored against theoretical spectra from a sequence database, and decoy sequences estimate the null score distribution. [[elias]]"
+  "formats": "Vendor RAW, mzML, mzIdentML, mzTab, search-engine TSV reports"
  },
  {
   "id": "metabolomics",
   "name": "Metabolomics",
   "hue": "m",
   "plain": "Metabolomics measures the small molecules that cells consume and produce. [[hmdb]] These molecules sit closest to the observable phenotype and respond quickly to diet, drugs and sample handling. [[hmdb,lu]]",
-  "ask": [
-   "How long between sample collection and freezing, and were participants fasting?",
-   "Are pooled QC samples and blanks included in the run order?",
-   "At which confidence level were the metabolites annotated?"
-  ],
   "molecule": "Small molecules, usually below about 1,500 Da (amino acids, sugars, organic acids, nucleotides, xenobiotics)",
   "question": "What is the biochemical phenotype downstream of genes and proteins, including diet, drugs and microbial metabolism?",
   "biology": "Metabolite levels integrate enzyme activity, substrate availability, diet, drugs and microbial metabolism. [[hmdb]] Metabolites are reactive and can interconvert during sample handling, so collection, quenching and storage strongly affect the result. [[lu]]",
@@ -1639,14 +1596,6 @@ const LAYERS = [
     "NMR",
     "NMR is less sensitive than MS but highly reproducible and quantitative. [[emwas]]"
    ]
-  ],
-  "shape": "Data form a samples x features matrix, where an untargeted feature is a pair of m/z and retention time. [[xcms]] One metabolite can give many features through isotopes, adducts and in-source fragments. [[mahieu]]",
-  "noise": [
-   "Annotation confidence ranges from an exact mass match to confirmation with a reference standard, and it should be reported as a confidence level. [[schymanski,sumner]]",
-   "Signal drifts across long runs and is corrected with pooled quality-control samples. [[dunn]]",
-   "Ion suppression from the sample matrix distorts quantification. [[annesley]]",
-   "Feature redundancy inflates dimensionality and the multiple-testing burden. [[mahieu]]",
-   "Intensities are right-skewed, so log transformation and scaling (for example Pareto scaling) are standard. [[vandenberg]]"
   ],
   "pipeline": [
    "Convert raw files to mzML. [[pwiz]]",
@@ -1699,42 +1648,29 @@ const LAYERS = [
     "https://massbank.eu"
    ]
   ],
-  "formats": "Vendor RAW, mzML, mzTab-M, feature tables (CSV)",
-  "cs": "Untargeted metabolomics is largely a two-dimensional signal-processing problem (m/z and retention time) followed by an uncertain annotation step. [[xcms,schymanski]] Unannotated features should be treated as anonymous measurements, not as named compounds. [[schymanski]]"
+  "formats": "Vendor RAW, mzML, mzTab-M, feature tables (CSV)"
  },
  {
   "id": "lipidomics",
   "name": "Lipidomics",
   "hue": "l",
   "plain": "Lipidomics focuses on fats and fat-like molecules: the building blocks of membranes, energy stores and many signalling molecules. [[fahy,vanmeer]]",
-  "ask": [
-   "Which internal standards were used, and for which lipid classes?",
-   "At which annotation level are names reported (sum composition or defined chains)?",
-   "Which extraction method was used?"
-  ],
   "molecule": "Lipids: glycerophospholipids, sphingolipids, glycerolipids, sterols, fatty acyls",
   "question": "How are membrane, storage and signalling lipids composed and remodelled?",
   "biology": "Lipids form membranes, store energy and act as signalling molecules. [[vanmeer,fahy]] A lipid class shares a head group, while individual species differ in fatty acyl chain length, unsaturation and position, which produces many isomers with identical mass. [[liebisch]] Lipidomics is a specialised branch of metabolomics with its own nomenclature and reporting standards. [[liebisch,liebisch2019]]",
   "assays": [
    [
-    "LC-MS/MS lipidomics",
-    "Reversed-phase chromatography separates lipids by their chains, while HILIC separates them by class. [[cajka]]"
+    "Untargeted LC-MS/MS",
+    "Discovery profiling of as many lipids as possible; reversed-phase chromatography separates lipids by their chains, while HILIC separates them by class. [[cajka]]"
+   ],
+   [
+    "Targeted LC-MS/MS",
+    "Predefined lipids are measured with selected transitions and class-specific internal standards, which allows quantification within each lipid class. [[liebisch2019]]"
    ],
    [
     "Shotgun (direct infusion) lipidomics",
     "Lipids are infused without chromatography, which gives high throughput but more isobaric overlap. [[han]]"
-   ],
-   [
-    "Targeted panels with internal standards",
-    "Class-specific internal standards allow quantification within each lipid class. [[liebisch2019]]"
    ]
-  ],
-  "shape": "Data form a samples x lipid species matrix, annotated at species level (PC 34:1) or molecular species level (PC 16:0_18:1). [[liebisch]]",
-  "noise": [
-   "The reported annotation level must match the evidence, because sum composition is a weaker claim than defined acyl chains. [[liebisch]]",
-   "Isobaric and isomeric overlap and in-source fragmentation can create misannotations. [[liebisch2019]]",
-   "Quantification needs class-matched internal standards because response factors differ between classes. [[liebisch2019]]",
-   "Pre-analytical handling such as storage and extraction changes lipid profiles. [[liebisch2019]]"
   ],
   "pipeline": [
    "Extract lipids, for example with the MTBE method, after adding internal standards. [[matyash]]",
@@ -1775,92 +1711,7 @@ const LAYERS = [
     "https://www.ebi.ac.uk/metabolights/"
    ]
   ],
-  "formats": "mzML, MS-DIAL alignment tables, mzTab-M",
-  "cs": "Lipid names follow a structured grammar that encodes a hierarchy (category, class, species, molecular species), so parse them with a grammar-based tool such as Goslin rather than ad hoc regular expressions. [[goslin]]"
- },
- {
-  "id": "microbiome",
-  "name": "Microbiome / Metagenomics",
-  "hue": "b",
-  "plain": "Microbiome studies ask which microbes live in or on us and what they are doing. [[lynch]] The data report proportions rather than absolute amounts, which changes the maths. [[gloor]]",
-  "ask": [
-   "16S amplicon or shotgun metagenomics, and which region or database?",
-   "Were negative extraction and PCR controls sequenced?",
-   "Is absolute load available (for example qPCR or spike-ins)?"
-  ],
-  "molecule": "DNA and RNA of microbial communities (bacteria, archaea, fungi, viruses)",
-  "question": "Which microbes are present, in what relative proportions, and what functions do they encode?",
-  "biology": "Host-associated microbes metabolise dietary compounds and drugs, shape the immune system and produce metabolites such as short-chain fatty acids that enter the host. [[lynch]] Low-biomass samples such as tissue or blood are vulnerable to contamination from laboratory reagents. [[salter]]",
-  "assays": [
-   [
-    "16S rRNA amplicon sequencing",
-    "A variable region of the 16S rRNA gene is amplified, and short regions such as V4 often resolve only genus level. [[johnson16s]]"
-   ],
-   [
-    "Shotgun metagenomics",
-    "All DNA in the sample is sequenced, giving species or strain resolution and functional genes. [[quince]]"
-   ],
-   [
-    "Metatranscriptomics",
-    "Community RNA is sequenced to infer which functions are active. [[humann]]"
-   ]
-  ],
-  "shape": "Data form samples x taxa (or gene families) count matrices with many zeros and a total constrained by sequencing depth. [[gloor]]",
-  "noise": [
-   "Data are compositional, so an increase in one taxon forces apparent decreases in others. [[gloor]]",
-   "Zeros arise both from true absence and from undersampling. [[gloor]]",
-   "Reagent contamination distorts low-biomass samples, and negative controls with tools such as decontam help remove it. [[salter,decontam]]",
-   "Rarefying discards data, so compositional or model-based methods such as ANCOM-BC or ALDEx2 are preferred for differential abundance. [[mcmurdie,ancombc,aldex2]]"
-  ],
-  "pipeline": [
-   "Amplicon data: denoise to exact sequence variants with DADA2 in QIIME 2 and assign taxonomy. [[dada2,qiime2]]",
-   "Shotgun data: remove host reads and profile taxa with MetaPhlAn or Kraken 2. [[metaphlan,kraken2]]",
-   "Profile functions with HUMAnN. [[humann]]",
-   "Analyse diversity and apply compositional transforms such as CLR. [[gloor]]",
-   "Test differential abundance with ANCOM-BC or ALDEx2. [[ancombc,aldex2]]"
-  ],
-  "tools": [
-   [
-    "QIIME 2",
-    "https://qiime2.org"
-   ],
-   [
-    "DADA2",
-    "https://benjjneb.github.io/dada2/"
-   ],
-   [
-    "MetaPhlAn",
-    "https://github.com/biobakery/MetaPhlAn"
-   ],
-   [
-    "Kraken2",
-    "https://github.com/DerrickWood/kraken2"
-   ],
-   [
-    "HUMAnN",
-    "https://github.com/biobakery/humann"
-   ],
-   [
-    "phyloseq",
-    "https://bioconductor.org/packages/phyloseq"
-   ]
-  ],
-  "dbs": [
-   [
-    "SILVA",
-    "https://www.arb-silva.de"
-   ],
-   [
-    "GTDB",
-    "https://gtdb.ecogenomic.org"
-   ],
-   [
-    "MGnify",
-    "https://www.ebi.ac.uk/metagenomics/"
-   ]
-  ],
-  "formats": "FASTQ, BIOM, feature tables (TSV), Newick trees",
-  "cs": "Relative abundance vectors live on a simplex, so Euclidean distances and Pearson correlations on raw proportions are misleading; log-ratio transforms such as the centred log-ratio are used instead. [[gloor]]"
+  "formats": "mzML, MS-DIAL alignment tables, mzTab-M"
  }
 ];
 
@@ -2356,6 +2207,7 @@ const FORMATS = {
   ]
  }
 };
+
 </script>
 <script>(function () {
   "use strict";
@@ -2494,9 +2346,9 @@ const FORMATS = {
     }).join("");
     $$("#layer-tabs .tab").forEach(function (b) { b.addEventListener("click", function () { location.hash = "layer-" + b.getAttribute("data-id"); }); });
     var rows = LAYERS.map(function (l) {
-      return "<tr><th scope=\"row\"><a href=\"#layer-" + l.id + "\">" + esc(l.name) + "</a></th><td>" + esc(l.molecule) + "</td><td>" + esc(strip(l.shape)) + "</td><td class=\"mono\">" + esc(l.formats) + "</td></tr>";
+      return "<tr><th scope=\"row\"><a href=\"#layer-" + l.id + "\">" + esc(l.name) + "</a></th><td>" + esc(l.molecule) + "</td><td class=\"mono\">" + esc(l.formats) + "</td></tr>";
     }).join("");
-    $("#layer-matrix").innerHTML = "<thead><tr><th>Layer</th><th>Measured entity</th><th>Data matrix</th><th>File formats</th></tr></thead><tbody>" + rows + "</tbody>";
+    $("#layer-matrix").innerHTML = "<thead><tr><th>Layer</th><th>Measured entity</th><th>File formats</th></tr></thead><tbody>" + rows + "</tbody>";
   }
   function showLayer(id) {
     var L = LAYERS.filter(function (l) { return l.id === id; })[0] || LAYERS[0];
@@ -2504,14 +2356,14 @@ const FORMATS = {
     $$("#layer-tabs .tab").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-id") === L.id); b.setAttribute("aria-pressed", b.getAttribute("data-id") === L.id); });
     var box = function (name) { return Citer("r-" + L.id + "-" + name); };
     var refs = function (C) { var l = C.list(); return l ? '<div class="boxref"><h4>References</h4>' + l + "</div>" : ""; };
-    var C0 = box("head"), C1 = box("bio"), C2 = box("assay"), C3 = box("shape"), C4 = box("noise"), C5 = box("flow");
+    var steps = function (C, arr) { return '<ol class="steps">' + arr.map(function (s) { return "<li>" + C.c(s) + "</li>"; }).join("") + "</ol>"; };
+    var C0 = box("head"), C1 = box("bio"), C2 = box("assay"), C5 = box("flow");
     var html = '<div class="layer-head h-' + L.hue + '"><h2>' + esc(L.name) + '</h2><p class="plain"><strong>In plain words:</strong> ' + C0.c(L.plain) + '</p><p class="lede">The question it answers: ' + esc(L.question) + "</p>" + refs(C0) + "</div>";
     html += '<div class="grid2"><section class="card"><h3>The biology, briefly</h3><p>' + C1.c(L.biology) + '</p><p class="meta"><span class="tag">Measured entity</span> ' + esc(L.molecule) + "</p>" + refs(C1) + "</section>";
-    html += '<section class="card"><h3>Assays</h3><dl class="assays">' + L.assays.map(function (x) { return "<dt>" + esc(x[0]) + "</dt><dd>" + C2.c(x[1]) + "</dd>"; }).join("") + "</dl>" + refs(C2) + "</section></div>";
-    html += '<div class="grid2"><section class="card"><h3>Data shape</h3><p>' + C3.c(L.shape) + '</p><p class="meta"><span class="tag">Formats</span> <span class="mono">' + esc(L.formats) + '</span></p><h3>If you come from computer science</h3><p>' + C3.c(L.cs) + "</p>" + refs(C3) + "</section>";
-    html += '<section class="card warn"><h3>Where noise and bias creep in</h3><ul>' + L.noise.map(function (x) { return "<li>" + C4.c(x) + "</li>"; }).join("") + "</ul>" + refs(C4) + "</section></div>";
-    html += '<section class="card note"><h3>Good questions to ask your wet-lab colleagues</h3><ul class="ask">' + L.ask.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></section>";
-    html += '<section class="card"><h3>Standard workflow</h3><ol class="steps">' + L.pipeline.map(function (s) { return "<li>" + C5.c(s) + "</li>"; }).join("") + "</ol>" + refs(C5) + "</section>";
+    html += '<section class="card"><h3>Example assays</h3><dl class="assays">' + L.assays.map(function (x) { return "<dt>" + esc(x[0]) + "</dt><dd>" + C2.c(x[1]) + "</dd>"; }).join("") + "</dl>" + refs(C2) + "</section></div>";
+    html += '<section class="card"><h3>File formats</h3><p class="mono">' + esc(L.formats) + '</p><p class="small">See <a href="#formats">File formats</a> for annotated examples.</p></section>';
+    var flow = L.pipelines ? L.pipelines.map(function (p) { return "<h4 class=\"subflow\">" + esc(p[0]) + "</h4>" + steps(C5, p[1]); }).join("") : steps(C5, L.pipeline);
+    html += '<section class="card"><h3>Standard workflow</h3>' + flow + refs(C5) + "</section>";
     html += '<div class="grid2"><section class="card"><h3>Core tools</h3><p class="chips">' + L.tools.map(function (t) { return link(t[0], t[1]); }).join("") + '</p></section><section class="card"><h3>Public data and databases</h3><p class="chips">' + L.dbs.map(function (t) { return link(t[0], t[1]); }).join("") + "</p></section></div>";
     $("#layer-body").innerHTML = html;
   }

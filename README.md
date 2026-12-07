@@ -2,14 +2,14 @@
 
 **Website: [kianooshnaghibzadeh.github.io/OmicsPrimer](https://kianooshnaghibzadeh.github.io/OmicsPrimer/)**
 
-OmicsPrimer is an interactive, fully referenced introduction to omics for researchers who come to biology from different backgrounds. It explains how a gene becomes a function, what each omics layer measures, how the instruments produce the data, and how to read the common file formats. Every factual sentence is referenced, with the references listed at the end of each section.
+OmicsPrimer is an interactive, fully referenced introduction to omics for researchers who come to biology from computational, engineering or physical-science backgrounds. It explains how a gene becomes a function, what each omics layer measures, how the instruments produce the data, and how to read the common file formats. Every factual sentence is referenced, with the references listed at the end of each section.
 
 ## What is on the website
 
 | Section | What it covers |
 |---|---|
-| Start here | Who the guide is for, what you will learn, the story of a cell in eight chapters (from gene to function, genome, gene structure, epigenome, mRNA, proteins, metabolites, lipids), and the four kinds of evidence with example experiments |
-| Omics layers | Genomics, epigenomics, transcriptomics, proteomics, metabolomics, lipidomics and microbiome: biology, assays, data shape, sources of noise, standard workflow, tools and databases |
+| Start here | Who the guide is for, what you will learn, the story of a cell in eight chapters (from gene to function, genome and variants, gene structure, epigenome, mRNA, proteins, metabolites, lipids), and the four kinds of evidence |
+| Omics layers | Genomics, epigenomics, transcriptomics, proteomics, metabolomics and lipidomics: biology, example assays, file formats, standard workflow, tools and databases |
 | Instruments | How sequencers, single-cell platforms, methylation arrays, mass spectrometers, affinity assays and NMR turn molecules into data |
 | File formats | Annotated FASTQ, SAM/BAM, CRAM, VCF, BED and AnnData records, and a SAM FLAG decoder |
 | Glossary | Searchable definitions of common terms |
