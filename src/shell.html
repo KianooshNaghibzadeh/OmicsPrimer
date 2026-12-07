@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmicsPrimer</title>
+<meta name="description" content="An interactive introduction to omics layers, data properties and multi-omics integration for computational researchers in the QuantOmics program.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a field manual. Fixed left index, reading column at about 70ch, data-dense cards where the content is reference material. */
+:root {
+  --bg: #f7f9fc;
+  --panel: #ffffff;
+  --ink: #1b2a3d;
+  --muted: #5d6b7e;
+  --line: #e3e8ef;
+  --accent: #1565c0;
+  --accent-soft: #eaf2fc;
+  --hot: #d2541a;
+  --good: #1f7a4d;
+  --bad: #b42318;
+  --warn-bg: #fff8f1;
+  --note-bg: #f2f8f4;
+  --h-g: #2a5cc4; --h-e: #7247bf; --h-t: #0d8573; --h-p: #c04d12; --h-m: #9a6700; --h-l: #b02556; --h-b: #4d7a13;
+  --f-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --r: 16px;
+  --shadow: 0 1px 2px rgba(27, 42, 61, .04), 0 6px 20px rgba(27, 42, 61, .05);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 16.5px/1.65 var(--f-body); }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible, .node:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: 2.35rem; font-weight: 600; letter-spacing: -.01em; }
+h2 { font-size: 1.6rem; font-weight: 600; }
+h3 { font-size: 1.14rem; font-weight: 600; }
+p { margin: 0 0 .8em; }
+.mono, code { font-family: var(--f-mono); font-size: .86em; }
+.small { font-size: .85rem; color: var(--muted); }
+.wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
+aside { position: sticky; top: 0; height: 100vh; overflow-y: auto; border-right: 1px solid var(--line); background: var(--panel); padding: 22px 16px; display: flex; flex-direction: column; gap: 18px; }
+.brand { font-family: var(--f-display); font-weight: 600; font-size: 1.15rem; line-height: 1.25; }
+.brand span { display: block; font-family: var(--f-body); font-weight: 400; font-size: .8rem; color: var(--muted); margin-top: 4px; }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav a { display: flex; gap: 10px; align-items: baseline; padding: 7px 10px; border-radius: 7px; text-decoration: none; color: var(--ink); font-size: .94rem; }
+.nav a small { font-family: var(--f-mono); color: var(--muted); font-size: .72rem; min-width: 1.6em; }
+.nav a:hover { background: var(--accent-soft); }
+.nav a.on { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.nav a.on small { color: var(--accent); }
+.aside-foot { margin-top: auto; font-size: .78rem; color: var(--muted); }
+main { padding: 36px clamp(16px, 4vw, 56px) 80px; max-width: 1180px; width: 100%; }
+.view[hidden] { display: none !important; }
+.view { display: flex; flex-direction: column; gap: 20px; }
+.lede { font-size: 1.08rem; color: var(--muted); max-width: 70ch; }
+.prose { max-width: 72ch; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 22px 24px; min-width: 0; box-shadow: var(--shadow); }
+.card.note { background: var(--note-bg); border-color: #d5e8dc; }
+.card.note h3 { color: var(--good); }
+.card.warn { background: var(--warn-bg); border-color: #f4e1cc; }
+.card ul, .card ol { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tag { display: inline-block; font: 500 .7rem/1 var(--f-mono); text-transform: uppercase; letter-spacing: .04em; padding: 4px 7px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); vertical-align: 1px; }
+.tag.good { background: color-mix(in srgb, var(--good) 15%, transparent); color: var(--good); }
+.tag.bad { background: color-mix(in srgb, var(--bad) 15%, transparent); color: var(--bad); }
+.meta { font-size: .9rem; color: var(--muted); }
+.hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.hero .card h3 { margin-top: 0; }
+.ladder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--panel); }
+.ladder div { padding: 14px 16px; border-right: 1px solid var(--line); }
+.ladder div:last-child { border-right: 0; }
+.ladder b { display: block; font-family: var(--f-mono); font-size: .78rem; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+.ladder p { font-size: .9rem; margin: 0; }
+.diagram { overflow-x: auto; }
+#dogma { width: 100%; min-width: 700px; height: auto; display: block; color: var(--muted); }
+#dogma .edge line { stroke: var(--muted); stroke-width: 1.5; }
+#dogma .edge text { fill: var(--muted); font: 11px var(--f-mono); }
+.node { cursor: pointer; }
+.node rect { fill: var(--panel); stroke: var(--hc); stroke-width: 2; transition: fill .15s; }
+.node:hover rect, .node:focus rect { fill: color-mix(in srgb, var(--hc) 14%, var(--panel)); }
+.node .n1 { fill: var(--ink); font: 600 14px var(--f-body); }
+.node .n2 { fill: var(--hc); font: 11px var(--f-mono); }
+.h-g { --hc: var(--h-g); } .h-e { --hc: var(--h-e); } .h-t { --hc: var(--h-t); } .h-p { --hc: var(--h-p); } .h-m { --hc: var(--h-m); } .h-l { --hc: var(--h-l); } .h-b { --hc: var(--h-b); }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab { font: 500 .9rem var(--f-body); border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 7px 13px; border-radius: 999px; cursor: pointer; border-left: 4px solid var(--hc, var(--accent)); }
+.tab:hover { border-color: var(--hc, var(--accent)); }
+.tab.on { background: var(--hc, var(--accent)); color: #fff; border-color: var(--hc, var(--accent)); }
+.layer-head { background: color-mix(in srgb, var(--hc) 7%, #fff); border: 1px solid color-mix(in srgb, var(--hc) 22%, #fff); border-radius: var(--r); padding: 22px 24px; }
+.layer-head .plain { font-size: 1.06rem; margin: 0 0 .4em; }
+.layer-head h2 { color: var(--hc); }
+dl.assays { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+dl.assays dt { font-weight: 600; }
+dl.assays dd { margin: 0 0 0 0; color: var(--muted); font-size: .94rem; }
+ol.steps { counter-reset: s; list-style: none; padding: 0 !important; display: grid !important; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px !important; }
+ol.steps li { counter-increment: s; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px 10px 40px; position: relative; font-size: .92rem; }
+ol.steps li::before { content: counter(s); position: absolute; left: 12px; top: 10px; font: 600 .8rem var(--f-mono); color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.chips a { border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; text-decoration: none; font-size: .9rem; }
+.chips a:hover { border-color: var(--accent); background: var(--accent-soft); }
+ol.refs { padding-left: 1.4em; font-size: .88rem; display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+thead th { font: 600 .74rem var(--f-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.ctrl { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-bottom: 12px; }
+.ctrl label { display: flex; gap: 10px; align-items: center; font-size: .92rem; }
+.ctrl output { font: 500 .9rem var(--f-mono); min-width: 3.5em; color: var(--accent); font-variant-numeric: tabular-nums; }
+input[type="range"] { accent-color: var(--accent); width: 180px; }
+canvas { width: 100%; display: block; }
+#nb-canvas { height: 340px; }
+#comp-canvas { height: 240px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .85rem; color: var(--muted); margin-top: 8px; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.readout { font-size: .92rem; background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; margin-top: 12px; }
+.eq { font-family: var(--f-mono); font-size: .92rem; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; white-space: pre; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { font: 500 .9rem var(--f-body); border: 0; background: var(--panel); color: var(--ink); padding: 8px 14px; cursor: pointer; border-right: 1px solid var(--line); }
+.seg button:last-child { border-right: 0; }
+.seg button.on { background: var(--accent); color: #fff; }
+#strat-svg { width: 100%; min-width: 640px; height: auto; display: block; color: var(--muted); }
+#strat-svg text { fill: var(--ink); font: 12px var(--f-body); }
+#strat-svg text.cap { fill: var(--muted); font: 11px var(--f-mono); }
+#strat-svg text.inv { fill: #fff; font-weight: 600; }
+#strat-svg .blk { fill: var(--hc); opacity: .85; }
+#strat-svg .model { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+#strat-svg .flow { stroke: var(--muted); stroke-width: 1.4; }
+.terms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.terms .card { padding: 14px 16px; }
+.terms h3 { font-size: 1rem; }
+.terms p { font-size: .9rem; margin: 0; }
+.fgroup { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.flabel { font: 600 .74rem var(--f-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); min-width: 92px; }
+#m-filters { display: flex; flex-direction: column; gap: 10px; }
+.chip { font: .86rem var(--f-body); border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 5px 11px; border-radius: 999px; cursor: pointer; }
+.chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+#m-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.method header { display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; }
+.method h3 { margin: 0; }
+.method h3 a { text-decoration: none; }
+.fam { color: var(--muted); font-size: .88rem; margin: 0; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pills span { font: .74rem var(--f-mono); border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; color: var(--muted); }
+.empty { color: var(--muted); font-style: italic; }
+.decoder { display: flex; flex-direction: column; gap: 4px; overflow-x: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+.dline { text-align: left; border: 1px solid transparent; background: transparent; padding: 6px 8px; border-radius: 6px; cursor: pointer; color: var(--ink); white-space: pre; }
+.dline:hover { border-color: var(--line); }
+.dline.on { background: var(--accent-soft); border-color: var(--accent); }
+.explain { margin-top: 12px; padding: 12px 14px; border-left: 3px solid var(--accent); background: var(--panel); }
+.search { width: 100%; max-width: 420px; font: 1rem var(--f-body); padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+#g-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 0; }
+#g-list div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+#g-list dt { font-weight: 600; }
+#g-list dd { margin: 2px 0 0; color: var(--muted); font-size: .93rem; }
+.progress { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.progress div { height: 100%; width: 0; background: var(--good); transition: width .3s; }
+ul.checks { list-style: none; padding: 0 !important; }
+ul.checks li { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+ul.checks input { accent-color: var(--good); transform: translateY(2px); }
+ul.checks label { flex: 1 1 300px; }
+#quiz-box { max-width: 760px; }
+.qnum { font: .8rem var(--f-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.qtext { font-size: 1.25rem; }
+.opts { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
+.opt { text-align: left; font: 1rem var(--f-body); padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt.right { border-color: var(--good); background: color-mix(in srgb, var(--good) 13%, var(--panel)); }
+.opt.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 13%, var(--panel)); }
+.fb p { background: var(--accent-soft); padding: 12px 14px; border-radius: 8px; }
+.btn { font: 600 .95rem var(--f-body); background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 10px 16px; cursor: pointer; }
+.big { font: 600 3rem var(--f-display); margin: 0; }
+.stream { border-top: 4px solid var(--accent); }
+.stream h3 { margin-bottom: .3em; }
+.flowlist { list-style: none; padding: 0 !important; counter-reset: f; }
+.flowlist li { counter-increment: f; padding-left: 30px; position: relative; }
+.flowlist li::before { content: counter(f); position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font: 600 .72rem/20px var(--f-mono); text-align: center; }
+@media (max-width: 980px) {
+  .grid3, .grid4, .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { grid-template-columns: 1fr; }
+}
+@media (max-width: 820px) {
+  .wrap { grid-template-columns: 1fr; }
+  aside { position: sticky; top: 0; height: auto; z-index: 5; padding: 10px 12px; gap: 8px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .brand span, .aside-foot { display: none; }
+  .nav { flex-direction: row; overflow-x: auto; gap: 4px; }
+  .nav a { white-space: nowrap; padding: 6px 10px; }
+  .nav a small { display: none; }
+  .grid2, #m-list, #g-list, .ladder { grid-template-columns: 1fr; }
+  .ladder div { border-right: 0; border-bottom: 1px solid var(--line); }
+  main { padding-top: 22px; }
+  h1 { font-size: 1.8rem; }
+}
+@media (max-width: 480px) { .grid3, .grid4, .terms { grid-template-columns: 1fr; } }
+.welcome { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; align-items: start; }
+.avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--h-t), var(--accent)); color: #fff; display: grid; place-items: center; font: 600 1.5rem var(--f-display); }
+.welcome p:last-child { margin-bottom: 0; }
+.sign { font-family: var(--f-display); font-style: italic; color: var(--muted); }
+.ask li { list-style: none; position: relative; padding-left: 26px; }
+.ask { padding-left: 0 !important; }
+.ask li::before { content: "?"; position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--good); color: #fff; font: 700 .72rem/18px var(--f-body); text-align: center; }
+.flags { list-style: none; padding: 0 !important; display: grid !important; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px !important; }
+.flags li { font-size: .9rem; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); }
+.flags li b { font-family: var(--f-mono); font-weight: 500; display: inline-block; min-width: 3.4em; }
+.flags li.set { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+.path { list-style: none; padding: 0 !important; counter-reset: p; display: flex; flex-direction: column; gap: 8px !important; }
+.path li { counter-increment: p; position: relative; padding-left: 34px; }
+.path li::before { content: counter(p); position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font: 700 .75rem/22px var(--f-body); text-align: center; }
+.path li span { display: block; font-size: .82rem; color: var(--muted); }
+.personas .card { display: flex; flex-direction: column; }
+.personas h3 { font-size: 1.02rem; }
+.personas p { font-size: .93rem; }
+.personas .go { margin-top: auto; margin-bottom: 0; font-weight: 600; }
+.outcomes ul { padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.chapter { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; }
+.chno { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font: 600 1.2rem var(--f-display); }
+.chapter p { max-width: 76ch; }
+.measured { font-size: .88rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 10px; margin: 6px 0 0; }
+#gene-svg { width: 100%; min-width: 620px; height: auto; display: block; }
+#gene-svg text { fill: var(--ink); font: 12px var(--f-body); }
+#gene-svg text.cap { fill: var(--muted); font: 11px var(--f-mono); }
+#gene-svg .ex { fill: var(--h-t); }
+#gene-svg .utr { fill: var(--h-t); opacity: .4; }
+#gene-svg .pro { fill: var(--h-e); }
+#gene-svg .dna { stroke: var(--muted); stroke-width: 2; }
+#gene-svg .link { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; fill: none; }
+#gene-svg .skip { opacity: .25; }
+@media (max-width: 820px) { .chapter { grid-template-columns: 1fr; } }
+.cite { font-size: .7em; line-height: 0; margin-left: 1px; }
+.cite a { text-decoration: none; }
+.story-refs { font-size: .84rem; }
+.story-refs li { scroll-margin-top: 80px; }
+table.regions { max-width: 620px; margin: 4px 0 14px; }
+.chain { display: flex; flex-wrap: wrap; gap: 0; }
+.chain span { background: var(--panel); border: 1px solid var(--line); padding: 8px 18px 8px 22px; font-size: .9rem; position: relative; margin-right: 10px; border-radius: 8px; box-shadow: var(--shadow); }
+.chain span:not(:last-child)::after { content: "\203A"; position: absolute; right: -12px; top: 50%; transform: translateY(-52%); color: var(--accent); font-size: 1.3rem; }
+.instrument header { margin-bottom: 8px; }
+.instrument h3 { margin: 0; }
+.instrument h4 { font: 600 .78rem var(--f-body); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 14px 0 8px; }
+.instrument .grid2 ul { padding-left: 1.2em; }
+.boxref { border-top: 1px dashed var(--line); margin-top: 14px; padding-top: 10px; }
+.boxref h4, #g-refs h4 { font: 600 .72rem var(--f-body); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 6px; }
+ol.boxrefs { font-size: .8rem; color: var(--muted); gap: 2px !important; padding-left: 1.6em !important; }
+ol.boxrefs li { scroll-margin-top: 90px; border-radius: 4px; transition: background .3s; }
+ol.boxrefs li.flash, .story-refs li.flash { background: #fff3c4; }
+.layer-head .boxref { border-top-color: color-mix(in srgb, var(--hc) 30%, #fff); }
+.qsrc { margin-top: -4px; }
+.ladder .ex { font-size: .86rem; margin-top: 8px; }
+.ladder .ex .tag { margin-right: 4px; }
+.contact { font-size: .92rem; margin: 4px 0 0; }
+.contact span { color: var(--muted); margin: 0 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div class="brand">OmicsPrimer<span>For computational researchers in QuantOmics</span></div>
+  <nav class="nav" aria-label="Sections">
+    <a href="#home"><small>00</small>Start here</a>
+    <a href="#layers"><small>01</small>Omics layers</a>
+    <a href="#instruments"><small>02</small>Instruments</a>
+    <a href="#formats"><small>03</small>File formats</a>
+    <a href="#glossary"><small>04</small>Glossary</a>
+    <a href="#quiz"><small>05</small>Self-check quiz</a>
+  </nav>
+  <div class="aside-foot">Prepared by Kianoosh Naghibzadeh, QuantOmics, Toronto Metropolitan University. Content current to December 2026.</div>
+</aside>
+<main id="main">
+
+<!-- 00 HOME -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <div class="prose">
+      <h1>A friendly guide to omics, for people who think in matrices</h1>
+      <p class="lede">Picture your first week on a multi-omics project. Someone hands you a table with 200 rows and 60,000 columns, calls it "the data", and asks you to find a biomarker. You can fit a model in an afternoon. What nobody tells you is that each column is a molecule with a life story, each row is a person whose sample sat on a bench for a certain number of minutes, and the instrument that produced the numbers has its own habits.</p>
+      <p>This guide is the story behind that table. It starts with the big picture, how a gene becomes a function, and then follows each molecule in turn: what it is, how an instrument measures it, and what the resulting data look like. By the end you should be able to read an omics paper with a critical eye, talk comfortably with a wet-lab collaborator, and ask the right questions before you train anything.</p>
+    </div>
+    <div class="card">
+      <h3>Your path through this guide</h3>
+      <ol class="path">
+        <li><a href="#story">The story of a cell</a><span>this page, about 25 min</span></li>
+        <li><a href="#layers">Omics layers</a><span>about 15 min per layer</span></li>
+        <li><a href="#instruments">Instruments</a><span>how the data are produced, 20 min</span></li>
+        <li><a href="#formats">File formats</a> and <a href="#glossary">glossary</a><span>as reference</span></li>
+        <li><a href="#quiz">Self-check quiz</a><span>10 questions</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <section>
+    <h2>Who this guide is for</h2>
+    <p class="prose">QuantOmics brings together people who build quantum sensors, people who write pipelines and people who train models, all working toward the same clinical questions (<a href="https://quantomics.netlify.app/" target="_blank" rel="noopener">QuantOmics</a>). Most of us are experts in one corner of that chain. This guide is for anyone who wants to be comfortable in the biological corner. Find yourself below.</p>
+    <div class="grid4 personas">
+      <div class="card"><h3>You trained in computer science or machine learning</h3><p>You know models, losses and validation. You will learn what each number in an omics table represents biologically and where its noise comes from.</p><p class="go">Start with <a href="#story">the story</a>, then <a href="#layers">the layers</a>.</p></div>
+      <div class="card"><h3>You build sensors, devices or electronics</h3><p>You know signals, calibration and detection limits. You will learn how existing omics instruments work, so you can see where a new sensor fits and how it will be judged.</p><p class="go">Start with <a href="#instruments">Instruments</a>, then <a href="#layer-proteomics">proteomics</a>.</p></div>
+      <div class="card"><h3>You are a PI or postdoc planning a project</h3><p>You want to scope a study that is feasible and reviewable. You will find the vocabulary, the measurement options and the common pitfalls of each layer in one place.</p><p class="go">Start with <a href="#layers">the layers</a> and the <a href="#quiz">quiz</a>.</p></div>
+      <div class="card"><h3>You are a new trainee joining the program</h3><p>You may not know yet which corner you will end up in. You will get a map of the whole field and the vocabulary to follow lab meetings from the start.</p><p class="go">Start with <a href="#story">the story</a>, then the <a href="#glossary">glossary</a>.</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>What you will be able to do</h2>
+    <div class="grid2 outcomes">
+      <ul>
+        <li>Explain how a gene becomes a function, and which omics layer measures each step.</li>
+        <li>Describe what each layer measures and why the layers do not simply agree with each other.</li>
+        <li>Understand how sequencers, arrays and mass spectrometers turn molecules into numbers.</li>
+      </ul>
+      <ul>
+        <li>Recognise the data shape and main sources of noise and bias in each layer.</li>
+        <li>Read and handle the everyday file formats (FASTQ, BAM, CRAM, VCF, BED, AnnData).</li>
+        <li>Hold a productive conversation with a wet-lab or clinical collaborator, and know which questions to ask.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card note welcome">
+    <div class="avatar" aria-hidden="true">K</div>
+    <div>
+      <h3>Why I made this</h3>
+      <p>Hi, I am Kianoosh. I came to QuantOmics from cell and molecular biology and then bioinformatics, and most of you came from different backgrounds to solve biological questions. In our meetings I noticed that we often talk past each other: one side says "the data", the other side thinks of the samples, the reagents and the instrument behind it.</p>
+      <p>This guide is my attempt to close that gap. It is not a textbook. It covers what I think you need to model omics data responsibly and to have a comfortable conversation with a wet-lab collaborator. If something is unclear or wrong, please tell me. I would much rather fix it than have it mislead anyone.</p>
+      <p class="sign">Kianoosh Naghibzadeh, PhD student, QuantOmics, TMU</p>
+      <p class="contact">Email: <a href="mailto:kianoosh.naghibzadeh@torontomu.ca">kianoosh.naghibzadeh@torontomu.ca</a> <span aria-hidden="true">&middot;</span> <a href="https://www.linkedin.com/in/kianooshnaghibzadeh/" target="_blank" rel="noopener">LinkedIn</a></p>
+    </div>
+  </section>
+
+  <section id="story" class="view">
+    <div class="prose">
+      <h2>The story of a cell</h2>
+      <p>We start with the big picture, then follow the chain from DNA to lipids one chapter at a time. Numbers in square brackets link to the references at the end of each chapter.</p>
+    </div>
+
+    <article class="card chapter">
+      <span class="chno">1</span>
+      <div>
+        <h3>The big picture: from gene to function</h3>
+        <p>Biology has a simple backbone, often called the central dogma: information stored in DNA is copied into RNA, and RNA is translated into protein.<sup class="cite">[<a class="citelink" href="#r-ch1-1">1</a>]</sup> Proteins then do most of the work in a cell: as enzymes they make and break down metabolites and lipids, as receptors they sense signals, and as structural parts they give cells their shape.<sup class="cite">[<a class="citelink" href="#r-ch1-2">2</a>]</sup></p>
+        <p>Take insulin as one complete example. The <em>INS</em> gene on chromosome 11 is transcribed and translated in pancreatic beta cells into a precursor protein that is processed into the hormone insulin.<sup class="cite">[<a class="citelink" href="#r-ch1-3">3</a>]</sup> Insulin binds its receptor on muscle, fat and liver cells and switches on the uptake of glucose and the synthesis and storage of lipids.<sup class="cite">[<a class="citelink" href="#r-ch1-4">4</a>]</sup> Gene, RNA, protein, metabolite, lipid: one chain from DNA to a function you can measure in blood.</p>
+        <p>Every omics layer in this guide measures one link in that chain. The map below shows the links, and the following chapters walk along them in order. Click any box to open its layer page.</p>
+        <div class="diagram"><svg id="dogma" viewBox="0 0 820 165" role="img" aria-label="Information flow from chromatin and DNA to RNA, protein, metabolites and lipids"></svg></div>
+        <p class="small">Arrows show the main direction of information flow; real cells also loop back, for example when metabolites regulate enzymes. Chromatin points at the transcription step because it regulates which genes can be read; it does not change the DNA sequence.</p>
+        
+        <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ch1-1">Crick (1970). Nature 227:561. <a href="https://doi.org/10.1038/227561a0" target="_blank" rel="noopener">doi.org/10.1038/227561a0</a></li><li id="r-ch1-2">Aebersold & Mann (2016). Nature 537:347. <a href="https://doi.org/10.1038/nature19949" target="_blank" rel="noopener">doi.org/10.1038/nature19949</a></li><li id="r-ch1-3">UniProt Consortium. Insulin, human, entry P01308. <a href="https://www.uniprot.org/uniprotkb/P01308/entry" target="_blank" rel="noopener">www.uniprot.org/uniprotkb/P01308/entry</a></li><li id="r-ch1-4">Saltiel & Kahn (2001). Nature 414:799. <a href="https://doi.org/10.1038/414799a" target="_blank" rel="noopener">doi.org/10.1038/414799a</a></li></ol></div>
+      </div>
+    </article>
+
+    <article class="card chapter">
+      <span class="chno">2</span>
+      <div>
+        <h3>The instruction manual</h3>
+        <p>Almost every cell in the body carries the same genome, written in DNA with four chemical letters: A, C, G and T.<sup class="cite">[<a class="citelink" href="#r-ch2-1">1</a>]</sup> The first complete, gap-free human genome sequence is about 3.06 billion letters long.<sup class="cite">[<a class="citelink" href="#r-ch2-2">2</a>]</sup> It is organised into 23 pairs of chromosomes, one set inherited from each parent, and less than 2% of the sequence codes for protein.<sup class="cite">[<a class="citelink" href="#r-ch2-1">1</a>]</sup></p>
+        <p>Any two genomes differ at roughly 4 to 5 million positions, and most of these differences have little or no effect.<sup class="cite">[<a class="citelink" href="#r-ch2-3">3</a>]</sup> Tumours acquire additional somatic mutations, which is why cancer genomics compares tumour DNA with normal DNA from the same person.<sup class="cite">[<a class="citelink" href="#r-ch2-4">4</a>]</sup></p>
+        <p class="measured">Measured by <a href="#layer-genomics">genomics</a>.</p>
+        <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ch2-1">Lander et al. (2001). Nature 409:860. <a href="https://doi.org/10.1038/35057062" target="_blank" rel="noopener">doi.org/10.1038/35057062</a></li><li id="r-ch2-2">Nurk et al. (2022). Science 376:44. <a href="https://doi.org/10.1126/science.abj6987" target="_blank" rel="noopener">doi.org/10.1126/science.abj6987</a></li><li id="r-ch2-3">1000 Genomes Project Consortium (2015). Nature 526:68. <a href="https://doi.org/10.1038/nature15393" target="_blank" rel="noopener">doi.org/10.1038/nature15393</a></li><li id="r-ch2-4">Stratton et al. (2009). Nature 458:719. <a href="https://doi.org/10.1038/nature07943" target="_blank" rel="noopener">doi.org/10.1038/nature07943</a></li></ol></div>
+      </div>
+    </article>
+
+    <article class="card chapter">
+      <span class="chno">3</span>
+      <div>
+        <h3>A gene is a recipe, with notes in the margins</h3>
+        <p>A gene is a stretch of DNA that is transcribed into RNA; the human genome has about 20,000 protein-coding genes, plus many genes whose RNA is never translated.<sup class="cite">[<a class="citelink" href="#r-ch3-1">1</a>]</sup> Transcription starts at the <strong>promoter</strong>, a regulatory region just upstream of the gene where RNA polymerase and transcription factors bind.<sup class="cite">[<a class="citelink" href="#r-ch3-2">2</a>]</sup></p>
+        <p>The gene itself alternates between exons and introns.<sup class="cite">[<a class="citelink" href="#r-ch3-3">3</a>]</sup> <strong>Exons</strong> are the segments that remain in the mature mRNA: most exon sequence is <strong>coding</strong> sequence that specifies the amino acids of the protein, but the first and last exons also contain <strong>untranslated regions (UTRs)</strong>, which are non-coding.<sup class="cite">[<a class="citelink" href="#r-ch3-4">4</a>]</sup> <strong>Introns</strong> are <strong>non-coding</strong> segments that are transcribed and then removed by splicing.<sup class="cite">[<a class="citelink" href="#r-ch3-5">5</a>]</sup> UTRs do not encode protein, but they control how stable the mRNA is, where it goes in the cell and how efficiently it is translated.<sup class="cite">[<a class="citelink" href="#r-ch3-4">4</a>]</sup></p>
+        <div class="tablewrap"><table class="regions">
+          <thead><tr><th>Region</th><th>In the mature mRNA?</th><th>Codes for protein?</th></tr></thead>
+          <tbody>
+            <tr><td>Promoter</td><td>No (not transcribed)</td><td>No</td></tr>
+            <tr><td>5&#8242; UTR (start of first exon)</td><td>Yes</td><td>No</td></tr>
+            <tr><td>Coding sequence (rest of the exons)</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Introns</td><td>No (spliced out)</td><td>No</td></tr>
+            <tr><td>3&#8242; UTR (end of last exon)</td><td>Yes</td><td>No</td></tr>
+          </tbody></table></div>
+        <p>Because exons can be included or skipped, transcripts from about 95% of human multi-exon genes undergo alternative splicing, producing different <strong>isoforms</strong>.<sup class="cite">[<a class="citelink" href="#r-ch3-5">5</a>]</sup> Switch between the two isoforms below to see what skipping one exon does.</p>
+        <div class="seg" id="iso-btns" role="group" aria-label="Choose an isoform"><button type="button" data-k="A">Isoform A: all exons</button><button type="button" data-k="B">Isoform B: exon 2 skipped</button></div>
+        <div class="diagram" style="margin-top:12px"><svg id="gene-svg" viewBox="0 0 760 250" role="img" aria-label="Gene structure with promoter, exons, introns and UTRs, and the spliced messenger RNA for the selected isoform"></svg></div>
+        <p class="readout" id="iso-text"></p>
+        <p class="measured">Measured by <a href="#layer-transcriptomics">transcriptomics (isoforms) and genome annotation</a>.</p>
+        <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ch3-1">Frankish et al. (2019). Nucleic Acids Res 47:D766. <a href="https://doi.org/10.1093/nar/gky955" target="_blank" rel="noopener">doi.org/10.1093/nar/gky955</a></li><li id="r-ch3-2">ENCODE Project Consortium (2012). Nature 489:57. <a href="https://doi.org/10.1038/nature11247" target="_blank" rel="noopener">doi.org/10.1038/nature11247</a></li><li id="r-ch3-3">Lander et al. (2001). Nature 409:860. <a href="https://doi.org/10.1038/35057062" target="_blank" rel="noopener">doi.org/10.1038/35057062</a></li><li id="r-ch3-4">Mignone et al. (2002). Genome Biol 3:reviews0004. <a href="https://doi.org/10.1186/gb-2002-3-3-reviews0004" target="_blank" rel="noopener">doi.org/10.1186/gb-2002-3-3-reviews0004</a></li><li id="r-ch3-5">Pan et al. (2008). Nat Genet 40:1413. <a href="https://doi.org/10.1038/ng.259" target="_blank" rel="noopener">doi.org/10.1038/ng.259</a></li></ol></div>
+      </div>
+    </article>
+
+    <article class="card chapter">
+      <span class="chno">4</span>
+      <div>
+        <h3>Same manual, different cells</h3>
+        <p>A neuron and a liver cell carry the same genome but use different sets of genes; reference maps of 111 human tissues and cell types show how different their epigenomes are.<sup class="cite">[<a class="citelink" href="#r-ch4-1">1</a>]</sup> Chromatin is DNA wrapped around histone proteins, and chemical marks on the DNA and on the histones help determine which regions the transcription machinery can reach.<sup class="cite">[<a class="citelink" href="#r-ch4-2">2</a>]</sup></p>
+        <p>Methylation of cytosines in CpG-rich promoters is generally associated with stable silencing of the gene.<sup class="cite">[<a class="citelink" href="#r-ch4-3">3</a>]</sup> None of these marks change the DNA sequence: they regulate which genes can be transcribed, and many are maintained when a cell divides, which helps cells keep their identity.<sup class="cite">[<a class="citelink" href="#r-ch4-2">2</a>]</sup> The relationship runs both ways, because transcription and nucleosome remodelling also reshape the chromatin around a gene.<sup class="cite">[<a class="citelink" href="#r-ch4-4">4</a>]</sup></p>
+        <p class="measured">Measured by <a href="#layer-epigenomics">epigenomics</a>.</p>
+        <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ch4-1">Roadmap Epigenomics Consortium (2015). Nature 518:317. <a href="https://doi.org/10.1038/nature14248" target="_blank" rel="noopener">doi.org/10.1038/nature14248</a></li><li id="r-ch4-2">Allis & Jenuwein (2016). Nat Rev Genet 17:487. <a href="https://doi.org/10.1038/nrg.2016.59" target="_blank" rel="noopener">doi.org/10.1038/nrg.2016.59</a></li><li id="r-ch4-3">Jones (2012). Nat Rev Genet 13:484. <a href="https://doi.org/10.1038/nrg3230" target="_blank" rel="noopener">doi.org/10.1038/nrg3230</a></li><li id="r-ch4-4">Henikoff & Shilatifard (2011). Trends Genet 27:389. <a href="https://doi.org/10.1016/j.tig.2011.06.006" target="_blank" rel="noopener">doi.org/10.1016/j.tig.2011.06.006</a></li></ol></div>
+      </div>
+    </article>
+
+    <article class="card chapter">
+      <span class="chno">5</span>
+      <div>
+        <h3>The messenger</h3>
+        <p>To use a gene, the cell copies it into RNA (transcription) and removes the introns (splicing) to produce a mature messenger RNA (mRNA).<sup class="cite">[<a class="citelink" href="#r-ch5-1">1</a>, <a class="citelink" href="#r-ch5-2">2</a>]</sup> Messages are temporary: in cultured human cell lines, median mRNA half-lives of about 7 to 10 hours have been measured.<sup class="cite">[<a class="citelink" href="#r-ch5-3">3</a>, <a class="citelink" href="#r-ch5-4">4</a>]</sup> mRNAs for regulators such as transcription factors are often degraded within 2 hours.<sup class="cite">[<a class="citelink" href="#r-ch5-3">3</a>]</sup> The exact values depend on the cell type and on how decay is measured, but the RNA pool mainly reflects what the cell is doing now, or preparing to do next.<sup class="cite">[<a class="citelink" href="#r-ch5-4">4</a>]</sup></p>
+        <p>Because sequencing can count RNA from every gene at once, RNA is the most widely measured dynamic layer in biology.<sup class="cite">[<a class="citelink" href="#r-ch5-5">5</a>]</sup></p>
+        <p class="measured">Measured by <a href="#layer-transcriptomics">transcriptomics</a>.</p>
+        <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ch5-1">Crick (1970). Nature 227:561. <a href="https://doi.org/10.1038/227561a0" target="_blank" rel="noopener">doi.org/10.1038/227561a0</a></li><li id="r-ch5-2">Pan et al. (2008). Nat Genet 40:1413. <a href="https://doi.org/10.1038/ng.259" target="_blank" rel="noopener">doi.org/10.1038/ng.259</a></li><li id="r-ch5-3">Yang et al. (2003). Genome Res 13:1863. <a href="https://doi.org/10.1101/gr.1272403" target="_blank" rel="noopener">doi.org/10.1101/gr.1272403</a></li><li id="r-ch5-4">Tani et al. (2012). Genome Res 22:947. <a href="https://doi.org/10.1101/gr.130559.111" target="_blank" rel="noopener">doi.org/10.1101/gr.130559.111</a></li><li id="r-ch5-5">Conesa et al. (2016). Genome Biol 17:13. <a href="https://doi.org/10.1186/s13059-016-0881-8" target="_blank" rel="noopener">doi.org/10.1186/s13059-016-0881-8</a></li></ol></div>
+      </div>
+    </article>
+
+    <article class="card chapter">
+      <span class="chno">6</span>
+      <div>
+        <h3>The workers</h3>
+        <p>Ribosomes read the mRNA three bases (one codon) at a time; the 64 codons specify 20 standard amino acids plus stop signals.<sup class="cite">[<a class="citelink" href="#r-ch6-1">1</a>]</sup> The resulting chain folds into a protein, which can then be modified chemically, for example by phosphorylation, so one gene can give rise to many distinct protein forms (proteoforms).<sup class="cite">[<a class="citelink" href="#r-ch6-2">2</a>]</sup> Proteins act as enzymes, receptors, transporters and structural components, and most approved drugs act on protein targets.<sup class="cite">[<a class="citelink" href="#r-ch6-3">3</a>, <a class="citelink" href="#r-ch6-4">4</a>]</sup></p>
+        <p>Proteins usually turn over more slowly than mRNAs: in mouse fibroblasts the median protein half-life was about 46 hours compared with about 9 hours for mRNA, and in non-dividing human primary cells protein turnover differed substantially between cell types.<sup class="cite">[<a class="citelink" href="#r-ch6-5">5</a>, <a class="citelink" href="#r-ch6-6">6</a>]</sup> Because synthesis and degradation are regulated at both the RNA and the protein level, mRNA abundance explains much, but not all, of the variation in protein abundance.<sup class="cite">[<a class="citelink" href="#r-ch6-7">7</a>, <a class="citelink" href="#r-ch6-8">8</a>]</sup></p>
+        <p class="measured">Measured by <a href="#layer-proteomics">proteomics</a>.</p>
+        <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ch6-1">NCBI. The Genetic Codes, standard code. <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi</a></li><li id="r-ch6-2">Aebersold et al. (2018). Nat Chem Biol 14:206. <a href="https://doi.org/10.1038/nchembio.2576" target="_blank" rel="noopener">doi.org/10.1038/nchembio.2576</a></li><li id="r-ch6-3">Aebersold & Mann (2016). Nature 537:347. <a href="https://doi.org/10.1038/nature19949" target="_blank" rel="noopener">doi.org/10.1038/nature19949</a></li><li id="r-ch6-4">Santos et al. (2017). Nat Rev Drug Discov 16:19. <a href="https://doi.org/10.1038/nrd.2016.230" target="_blank" rel="noopener">doi.org/10.1038/nrd.2016.230</a></li><li id="r-ch6-5">Schwanhausser et al. (2011). Nature 473:337. <a href="https://doi.org/10.1038/nature10098" target="_blank" rel="noopener">doi.org/10.1038/nature10098</a></li><li id="r-ch6-6">Mathieson et al. (2018). Nat Commun 9:689. <a href="https://doi.org/10.1038/s41467-018-03106-1" target="_blank" rel="noopener">doi.org/10.1038/s41467-018-03106-1</a></li><li id="r-ch6-7">Liu, Beyer & Aebersold (2016). Cell 165:535. <a href="https://doi.org/10.1016/j.cell.2016.03.014" target="_blank" rel="noopener">doi.org/10.1016/j.cell.2016.03.014</a></li><li id="r-ch6-8">Li, Bickel & Biggin (2014). PeerJ 2:e270. <a href="https://doi.org/10.7717/peerj.270" target="_blank" rel="noopener">doi.org/10.7717/peerj.270</a></li></ol></div>
+      </div>
+    </article>
+
+    <article class="card chapter">
+      <span class="chno">7</span>
+      <div>
+        <h3>The products of the work: metabolites</h3>
+        <p>Enzymes convert small molecules into one another, producing the metabolites that supply energy and building blocks to the cell.<sup class="cite">[<a class="citelink" href="#r-ch7-1">1</a>]</sup> Reference resources such as the Human Metabolome Database catalogue human metabolites, including those that come from food, drugs and the environment.<sup class="cite">[<a class="citelink" href="#r-ch7-2">2</a>]</sup> Metabolites are reactive and can interconvert during sample handling, so collection, quenching and storage strongly affect what is measured.<sup class="cite">[<a class="citelink" href="#r-ch7-1">1</a>]</sup></p>
+        <p class="measured">Measured by <a href="#layer-metabolomics">metabolomics</a>.</p>
+        <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ch7-1">Lu et al. (2017). Annu Rev Biochem 86:277. <a href="https://doi.org/10.1146/annurev-biochem-061516-044952" target="_blank" rel="noopener">doi.org/10.1146/annurev-biochem-061516-044952</a></li><li id="r-ch7-2">Wishart et al. (2022). Nucleic Acids Res 50:D622. <a href="https://doi.org/10.1093/nar/gkab1062" target="_blank" rel="noopener">doi.org/10.1093/nar/gkab1062</a></li></ol></div>
+      </div>
+    </article>
+
+    <article class="card chapter">
+      <span class="chno">8</span>
+      <div>
+        <h3>Membranes, fuel and signals: lipids</h3>
+        <p>Lipids are a chemically diverse group of molecules, classified into eight categories that include fatty acyls, glycerolipids, glycerophospholipids, sphingolipids and sterol lipids.<sup class="cite">[<a class="citelink" href="#r-ch8-1">1</a>]</sup> Glycerophospholipids, sphingolipids and cholesterol build cell membranes, and the lipid composition of membranes differs between organelles and cell types.<sup class="cite">[<a class="citelink" href="#r-ch8-2">2</a>]</sup> Lipids also store energy and act as signalling molecules, and their synthesis and storage are controlled by hormones such as insulin, which links them back to genes and proteins.<sup class="cite">[<a class="citelink" href="#r-ch8-1">1</a>, <a class="citelink" href="#r-ch8-3">3</a>]</sup></p>
+        <p>Lipidomics reports lipids at different levels of structural detail, from the class and total chain composition (for example PC 34:1) to defined fatty acyl chains (for example PC 16:0/18:1), and the level reported must match the evidence.<sup class="cite">[<a class="citelink" href="#r-ch8-4">4</a>]</sup></p>
+        <p class="measured">Measured by <a href="#layer-lipidomics">lipidomics</a>.</p>
+        <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ch8-1">Fahy et al. (2005). J Lipid Res 46:839. <a href="https://doi.org/10.1194/jlr.E400004-JLR200" target="_blank" rel="noopener">doi.org/10.1194/jlr.E400004-JLR200</a></li><li id="r-ch8-2">van Meer, Voelker & Feigenson (2008). Nat Rev Mol Cell Biol 9:112. <a href="https://doi.org/10.1038/nrm2330" target="_blank" rel="noopener">doi.org/10.1038/nrm2330</a></li><li id="r-ch8-3">Saltiel & Kahn (2001). Nature 414:799. <a href="https://doi.org/10.1038/414799a" target="_blank" rel="noopener">doi.org/10.1038/414799a</a></li><li id="r-ch8-4">Liebisch et al. (2020). J Lipid Res 61:1539. <a href="https://pubmed.ncbi.nlm.nih.gov/33037133/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/33037133/</a></li></ol></div>
+      </div>
+    </article>
+
+    <section class="card note">
+      <h3>Reading the chapters together</h3>
+      <p>Each chapter happens at a different speed, in a different place, and is measured with a different instrument. Genomic data are nearly static and discrete; RNA-seq data are counts; protein, metabolite and lipid data are continuous signal intensities from a mass spectrometer, comparable for the same molecule across samples but not between molecules, with values missing when a molecule was too scarce to detect.<sup class="cite">[<a class="citelink" href="#r-ch99-1">1</a>, <a class="citelink" href="#r-ch99-2">2</a>]</sup> Multi-omics integration means reading these chapters together, while remembering that each one was written in a different language.<sup class="cite">[<a class="citelink" href="#r-ch99-1">1</a>]</sup></p>
+      <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ch99-1">Hasin, Seldin & Lusis (2017). Genome Biol 18:83. <a href="https://doi.org/10.1186/s13059-017-1215-1" target="_blank" rel="noopener">doi.org/10.1186/s13059-017-1215-1</a></li><li id="r-ch99-2">Lazar et al. (2016). J Proteome Res 15:1116. <a href="https://doi.org/10.1021/acs.jproteome.5b00981" target="_blank" rel="noopener">doi.org/10.1021/acs.jproteome.5b00981</a></li></ol></div>
+    </section>
+
+  </section>
+
+  <section class="card" id="evidence">
+    <h2>Which kind of evidence is this?</h2>
+    <p class="prose">Biologists will often ask this first, so it helps to ask it yourself. A result can come from four different settings, and a claim made in one does not automatically carry over to the next. A predicted binding score is not yet an immune response, and a correlation in a cohort is not yet a mechanism.</p>
+<div class="ladder"><div><b>In silico</b><p>Computational prediction or analysis of existing data.</p><p class="ex"><span class="tag">Example experiment</span> Predicting whether a missense variant damages a protein with Ensembl VEP, or training a classifier on public RNA-seq data.<sup class="cite">[<a class="citelink" href="#r-ev-1">1</a>, <a class="citelink" href="#r-ev-2">2</a>]</sup></p><p class="ex"><span class="tag bad">Watch out</span> A prediction is a hypothesis: it has to be tested experimentally before it counts as a biological finding.<sup class="cite">[<a class="citelink" href="#r-ev-3">3</a>]</sup></p></div><div><b>In vitro</b><p>Experiments in cell lines, organoids or purified molecules.</p><p class="ex"><span class="tag">Example experiment</span> Knocking down a gene with siRNA in a cultured cell line and counting viable cells to test whether it affects proliferation.<sup class="cite">[<a class="citelink" href="#r-ev-4">4</a>]</sup></p><p class="ex"><span class="tag bad">Watch out</span> Cancer cell lines evolve genetically and transcriptionally in culture, so different stocks of the same line can respond differently.<sup class="cite">[<a class="citelink" href="#r-ev-5">5</a>]</sup></p></div><div><b>In vivo</b><p>Experiments in living animals, or measurements in human tissue.</p><p class="ex"><span class="tag">Example experiment</span> Testing a gene or treatment in a mouse model, where immune, metabolic and tissue context are present.<sup class="cite">[<a class="citelink" href="#r-ev-6">6</a>]</sup></p><p class="ex"><span class="tag bad">Watch out</span> Mouse and human immune systems differ in important ways, so results do not always transfer to people.<sup class="cite">[<a class="citelink" href="#r-ev-6">6</a>]</sup></p></div><div><b>Clinical</b><p>Studies of patients or population cohorts, from observational studies to randomised trials.</p><p class="ex"><span class="tag">Example experiment</span> Measuring thousands of plasma proteins and genotypes in a large cohort to find genetic and disease associations.<sup class="cite">[<a class="citelink" href="#r-ev-7">7</a>]</sup></p><p class="ex"><span class="tag bad">Watch out</span> Cohort associations can be confounded by technical batches and by sample handling, so design and covariates matter.<sup class="cite">[<a class="citelink" href="#r-ev-8">8</a>]</sup></p></div></div><div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ev-1">McLaren et al. (2016). Genome Biol 17:122. <a href="https://doi.org/10.1186/s13059-016-0974-4" target="_blank" rel="noopener">doi.org/10.1186/s13059-016-0974-4</a></li><li id="r-ev-2">Conesa et al. (2016). Genome Biol 17:13. <a href="https://doi.org/10.1186/s13059-016-0881-8" target="_blank" rel="noopener">doi.org/10.1186/s13059-016-0881-8</a></li><li id="r-ev-3">Hasin, Seldin & Lusis (2017). Genome Biol 18:83. <a href="https://doi.org/10.1186/s13059-017-1215-1" target="_blank" rel="noopener">doi.org/10.1186/s13059-017-1215-1</a></li><li id="r-ev-4">Tani et al. (2012). Genome Res 22:947. <a href="https://doi.org/10.1101/gr.130559.111" target="_blank" rel="noopener">doi.org/10.1101/gr.130559.111</a></li><li id="r-ev-5">Ben-David et al. (2018). Nature 560:325. <a href="https://doi.org/10.1038/s41586-018-0409-3" target="_blank" rel="noopener">doi.org/10.1038/s41586-018-0409-3</a></li><li id="r-ev-6">Mestas & Hughes (2004). J Immunol 172:2731. <a href="https://pubmed.ncbi.nlm.nih.gov/14978070/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/14978070/</a></li><li id="r-ev-7">Sun et al. (2018). Nature 558:73. <a href="https://doi.org/10.1038/s41586-018-0175-2" target="_blank" rel="noopener">doi.org/10.1038/s41586-018-0175-2</a></li><li id="r-ev-8">Leek et al. (2010). Nat Rev Genet 11:733. <a href="https://doi.org/10.1038/nrg2825" target="_blank" rel="noopener">doi.org/10.1038/nrg2825</a></li></ol></div>
+  </section>
+</section>
+
+<!-- 01 LAYERS -->
+<section class="view" id="v-layers" hidden>
+  <div class="prose"><h1>Omics layers</h1><p class="lede">Pick a layer to meet it properly. Every page has the same shape, so you can compare them side by side: a plain-words summary, the biology, how it is measured, what the data look like, where noise creeps in, and which tools people actually use.</p></div>
+  <div class="tabs" id="layer-tabs" role="group" aria-label="Choose an omics layer"></div>
+  <div id="layer-body" class="view"></div>
+  <section class="card"><h3>All layers at a glance</h3><div class="tablewrap"><table id="layer-matrix"></table></div></section>
+</section>
+
+<!-- 02 INSTRUMENTS -->
+<section class="view" id="v-instruments" hidden>
+  <div class="prose"><h1>Instruments: how molecules become numbers</h1><p class="lede">Every value in an omics table passed through the same chain: a biological sample, a preparation step, an instrument, a raw signal and processing software. Knowing what happens at each step tells you which numbers can be compared, and where errors and missing values come from.</p></div>
+  <div class="chain" aria-label="Measurement chain">
+    <span>Sample</span><span>Preparation</span><span>Instrument</span><span>Raw signal</span><span>Processing</span><span>Data matrix</span>
+  </div>
+  <section class="card"><h3>At a glance</h3><p class="small">Details and references for each instrument are in the boxes below.</p><div class="tablewrap"><table><thead><tr><th>Instrument</th><th>Main layers</th><th>Raw output</th></tr></thead><tbody><tr><th scope="row">Short-read sequencing (Illumina)</th><td>Genomics, epigenomics (bisulfite, ATAC, ChIP), transcriptomics</td><td>FASTQ files of reads with Phred qualities, then BAM or CRAM files after alignment.</td></tr><tr><th scope="row">Nanopore sequencing (Oxford Nanopore)</th><td>Genomics, epigenomics (native methylation), long-read transcriptomics</td><td>Raw signal files (POD5 or FAST5), then FASTQ or BAM files, with modification calls stored as BAM tags.</td></tr><tr><th scope="row">HiFi long-read sequencing (PacBio)</th><td>Genomics (structural variants, phasing), isoform sequencing</td><td>BAM files of HiFi reads.</td></tr><tr><th scope="row">Droplet single-cell sequencing (10x Genomics)</th><td>Single-cell transcriptomics, multiome (RNA and ATAC)</td><td>FASTQ files, then a sparse count matrix and AnnData or Seurat objects.</td></tr><tr><th scope="row">Methylation arrays (Illumina EPIC)</th><td>Epigenomics (DNA methylation)</td><td>IDAT files with red and green intensities, processed into beta values between 0 and 1.</td></tr><tr><th scope="row">Liquid chromatography-mass spectrometry (LC-MS/MS)</th><td>Proteomics, metabolomics, lipidomics</td><td>Vendor RAW files, converted to mzML, then tables of intensities per feature, peptide or protein.</td></tr><tr><th scope="row">Affinity proteomics (Olink, SomaScan)</th><td>Targeted proteomics in plasma and serum</td><td>Relative, platform-specific values for each protein, derived from qPCR or sequencing counts (Olink) or array fluorescence (SomaScan).</td></tr><tr><th scope="row">Nuclear magnetic resonance (NMR)</th><td>Metabolomics</td><td>Free induction decays, processed into spectra and concentration tables.</td></tr></tbody></table></div></section>
+
+  <article class="card instrument">
+    <header><h3>Short-read sequencing (Illumina)</h3><p class="fam">Used for: Genomics, epigenomics (bisulfite, ATAC, ChIP), transcriptomics</p></header>
+    <h4>How it works</h4>
+    <ol class="steps"><li>DNA, or cDNA made from RNA, is fragmented and adapters are attached (library preparation).<sup class="cite">[<a class="citelink" href="#r-ins-illumina-1">1</a>]</sup></li><li>Single fragments bind to a glass flow cell and are copied in place into clusters of identical molecules.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-1">1</a>]</sup></li><li>Each cycle adds one fluorescently labelled nucleotide with a reversible terminator; the flow cell is imaged and the colour of each cluster gives the next base.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-1">1</a>]</sup></li><li>Software converts the images into base calls with a quality score for every base.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-1">1</a>, <a class="citelink" href="#r-ins-illumina-2">2</a>]</sup></li></ol>
+    <div class="grid2">
+      <div><h4>What comes out</h4><p>FASTQ files of reads with Phred qualities, then BAM or CRAM files after alignment.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-3">3</a>, <a class="citelink" href="#r-ins-illumina-4">4</a>]</sup></p></div>
+      <div><h4>Where noise comes from</h4><ul><li>Base quality varies along the read and is reported as a Phred score for every base.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-2">2</a>, <a class="citelink" href="#r-ins-illumina-3">3</a>]</sup></li><li>Library amplification introduces PCR duplicates and GC-content bias.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-5">5</a>]</sup></li><li>Short reads map ambiguously in repeats and duplicated regions.<sup class="cite">[<a class="citelink" href="#r-ins-illumina-6">6</a>]</sup></li></ul></div>
+    </div>
+    <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ins-illumina-1">Bentley et al. (2008). Nature 456:53. <a href="https://doi.org/10.1038/nature07517" target="_blank" rel="noopener">doi.org/10.1038/nature07517</a></li><li id="r-ins-illumina-2">Ewing & Green (1998). Genome Res 8:186. <a href="https://pubmed.ncbi.nlm.nih.gov/9521922/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/9521922/</a></li><li id="r-ins-illumina-3">Cock et al. (2010). Nucleic Acids Res 38:1767. <a href="https://doi.org/10.1093/nar/gkp1137" target="_blank" rel="noopener">doi.org/10.1093/nar/gkp1137</a></li><li id="r-ins-illumina-4">SAM/BAM and CRAM format specifications (GA4GH hts-specs). <a href="https://samtools.github.io/hts-specs/" target="_blank" rel="noopener">samtools.github.io/hts-specs/</a></li><li id="r-ins-illumina-5">Conesa et al. (2016). Genome Biol 17:13. <a href="https://doi.org/10.1186/s13059-016-0881-8" target="_blank" rel="noopener">doi.org/10.1186/s13059-016-0881-8</a></li><li id="r-ins-illumina-6">Treangen & Salzberg (2011). Nat Rev Genet 13:36. <a href="https://pubmed.ncbi.nlm.nih.gov/22124482/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/22124482/</a></li></ol></div>
+  </article>
+  <article class="card instrument">
+    <header><h3>Nanopore sequencing (Oxford Nanopore)</h3><p class="fam">Used for: Genomics, epigenomics (native methylation), long-read transcriptomics</p></header>
+    <h4>How it works</h4>
+    <ol class="steps"><li>A single DNA or RNA molecule is threaded through a protein pore in a membrane.<sup class="cite">[<a class="citelink" href="#r-ins-nanopore-1">1</a>]</sup></li><li>As the strand passes, the bases in the pore change the ionic current in a characteristic way.<sup class="cite">[<a class="citelink" href="#r-ins-nanopore-1">1</a>]</sup></li><li>A basecaller translates the current trace into sequence, and modified bases such as 5-methylcytosine can be called from the same signal.<sup class="cite">[<a class="citelink" href="#r-ins-nanopore-2">2</a>, <a class="citelink" href="#r-ins-nanopore-3">3</a>]</sup></li></ol>
+    <div class="grid2">
+      <div><h4>What comes out</h4><p>Raw signal files (POD5 or FAST5), then FASTQ or BAM files, with modification calls stored as BAM tags.<sup class="cite">[<a class="citelink" href="#r-ins-nanopore-2">2</a>]</sup></p></div>
+      <div><h4>Where noise comes from</h4><ul><li>Per-read error is higher than for short reads, especially in homopolymers.<sup class="cite">[<a class="citelink" href="#r-ins-nanopore-3">3</a>]</sup></li><li>Accuracy depends on the basecaller model and version, which should be recorded.<sup class="cite">[<a class="citelink" href="#r-ins-nanopore-2">2</a>]</sup></li><li>Read length depends on DNA quality and extraction.<sup class="cite">[<a class="citelink" href="#r-ins-nanopore-3">3</a>]</sup></li></ul></div>
+    </div>
+    <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ins-nanopore-1">Jain et al. (2016). Genome Biol 17:239. <a href="https://doi.org/10.1186/s13059-016-1103-0" target="_blank" rel="noopener">doi.org/10.1186/s13059-016-1103-0</a></li><li id="r-ins-nanopore-2">Oxford Nanopore Technologies. Dorado basecaller documentation. <a href="https://github.com/nanoporetech/dorado" target="_blank" rel="noopener">github.com/nanoporetech/dorado</a></li><li id="r-ins-nanopore-3">Logsdon, Vollger & Eichler (2020). Nat Rev Genet 21:597. <a href="https://doi.org/10.1038/s41576-020-0236-x" target="_blank" rel="noopener">doi.org/10.1038/s41576-020-0236-x</a></li></ol></div>
+  </article>
+  <article class="card instrument">
+    <header><h3>HiFi long-read sequencing (PacBio)</h3><p class="fam">Used for: Genomics (structural variants, phasing), isoform sequencing</p></header>
+    <h4>How it works</h4>
+    <ol class="steps"><li>The DNA fragment is closed into a circle with hairpin adapters.<sup class="cite">[<a class="citelink" href="#r-ins-hifi-1">1</a>]</sup></li><li>A single polymerase copies the circle many times while incorporated fluorescent nucleotides are recorded in real time.<sup class="cite">[<a class="citelink" href="#r-ins-hifi-1">1</a>]</sup></li><li>The repeated passes are combined into one highly accurate consensus read (circular consensus sequencing).<sup class="cite">[<a class="citelink" href="#r-ins-hifi-1">1</a>]</sup></li></ol>
+    <div class="grid2">
+      <div><h4>What comes out</h4><p>BAM files of HiFi reads.<sup class="cite">[<a class="citelink" href="#r-ins-hifi-1">1</a>]</sup></p></div>
+      <div><h4>Where noise comes from</h4><ul><li>Throughput per run is lower than for short-read platforms.<sup class="cite">[<a class="citelink" href="#r-ins-hifi-2">2</a>]</sup></li><li>High-molecular-weight DNA is required.<sup class="cite">[<a class="citelink" href="#r-ins-hifi-2">2</a>]</sup></li><li>Cost per sample is higher for population-scale studies.<sup class="cite">[<a class="citelink" href="#r-ins-hifi-2">2</a>]</sup></li></ul></div>
+    </div>
+    <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ins-hifi-1">Wenger et al. (2019). Nat Biotechnol 37:1155. <a href="https://doi.org/10.1038/s41587-019-0217-9" target="_blank" rel="noopener">doi.org/10.1038/s41587-019-0217-9</a></li><li id="r-ins-hifi-2">Logsdon, Vollger & Eichler (2020). Nat Rev Genet 21:597. <a href="https://doi.org/10.1038/s41576-020-0236-x" target="_blank" rel="noopener">doi.org/10.1038/s41576-020-0236-x</a></li></ol></div>
+  </article>
+  <article class="card instrument">
+    <header><h3>Droplet single-cell sequencing (10x Genomics)</h3><p class="fam">Used for: Single-cell transcriptomics, multiome (RNA and ATAC)</p></header>
+    <h4>How it works</h4>
+    <ol class="steps"><li>Cells are captured in oil droplets together with a gel bead carrying a unique cell barcode.<sup class="cite">[<a class="citelink" href="#r-ins-sc-1">1</a>]</sup></li><li>Inside each droplet, mRNA is tagged with the cell barcode and a unique molecular identifier (UMI).<sup class="cite">[<a class="citelink" href="#r-ins-sc-1">1</a>]</sup></li><li>The droplets are broken, material from all cells is pooled, and the library is sequenced on a short-read sequencer.<sup class="cite">[<a class="citelink" href="#r-ins-sc-1">1</a>]</sup></li><li>Software groups reads by barcode and collapses UMIs into a cell x gene count matrix.<sup class="cite">[<a class="citelink" href="#r-ins-sc-1">1</a>, <a class="citelink" href="#r-ins-sc-2">2</a>]</sup></li></ol>
+    <div class="grid2">
+      <div><h4>What comes out</h4><p>FASTQ files, then a sparse count matrix and AnnData or Seurat objects.<sup class="cite">[<a class="citelink" href="#r-ins-sc-1">1</a>, <a class="citelink" href="#r-ins-sc-3">3</a>]</sup></p></div>
+      <div><h4>Where noise comes from</h4><ul><li>Only part of the cells and a small fraction of each cell's mRNA are captured, which makes the data sparse.<sup class="cite">[<a class="citelink" href="#r-ins-sc-1">1</a>, <a class="citelink" href="#r-ins-sc-4">4</a>]</sup></li><li>Ambient RNA from broken cells and doublets (two cells in one droplet) contaminate profiles.<sup class="cite">[<a class="citelink" href="#r-ins-sc-4">4</a>, <a class="citelink" href="#r-ins-sc-5">5</a>]</sup></li><li>Tissue dissociation can stress cells and change expression before capture.<sup class="cite">[<a class="citelink" href="#r-ins-sc-4">4</a>]</sup></li></ul></div>
+    </div>
+    <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ins-sc-1">Zheng et al. (2017). Nat Commun 8:14049. <a href="https://doi.org/10.1038/ncomms14049" target="_blank" rel="noopener">doi.org/10.1038/ncomms14049</a></li><li id="r-ins-sc-2">Wolf, Angerer & Theis (2018). Genome Biol 19:15. <a href="https://doi.org/10.1186/s13059-017-1382-0" target="_blank" rel="noopener">doi.org/10.1186/s13059-017-1382-0</a></li><li id="r-ins-sc-3">anndata documentation (scverse). <a href="https://anndata.readthedocs.io" target="_blank" rel="noopener">anndata.readthedocs.io</a></li><li id="r-ins-sc-4">Heumos et al. (2023). Nat Rev Genet 24:550. <a href="https://pubmed.ncbi.nlm.nih.gov/37002403/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/37002403/</a></li><li id="r-ins-sc-5">Wolock, Lopez & Klein (2019). Cell Syst 8:281. <a href="https://doi.org/10.1016/j.cels.2018.11.005" target="_blank" rel="noopener">doi.org/10.1016/j.cels.2018.11.005</a></li></ol></div>
+  </article>
+  <article class="card instrument">
+    <header><h3>Methylation arrays (Illumina EPIC)</h3><p class="fam">Used for: Epigenomics (DNA methylation)</p></header>
+    <h4>How it works</h4>
+    <ol class="steps"><li>DNA is treated with bisulfite, which converts unmethylated cytosines to uracil while methylated cytosines stay unchanged.<sup class="cite">[<a class="citelink" href="#r-ins-epic-1">1</a>]</sup></li><li>The converted DNA hybridises to probes on beads, each targeting one CpG site.<sup class="cite">[<a class="citelink" href="#r-ins-epic-1">1</a>]</sup></li><li>Fluorescent signals give a methylated and an unmethylated intensity for each site.<sup class="cite">[<a class="citelink" href="#r-ins-epic-1">1</a>, <a class="citelink" href="#r-ins-epic-2">2</a>]</sup></li></ol>
+    <div class="grid2">
+      <div><h4>What comes out</h4><p>IDAT files with red and green intensities, processed into beta values between 0 and 1.<sup class="cite">[<a class="citelink" href="#r-ins-epic-3">3</a>, <a class="citelink" href="#r-ins-epic-2">2</a>]</sup></p></div>
+      <div><h4>Where noise comes from</h4><ul><li>Some probes cross-hybridise or overlap SNPs and should be masked.<sup class="cite">[<a class="citelink" href="#r-ins-epic-4">4</a>]</sup></li><li>The two probe designs (type I and type II) have different value distributions.<sup class="cite">[<a class="citelink" href="#r-ins-epic-5">5</a>]</sup></li><li>Cell-type composition strongly confounds measurements in tissue and blood.<sup class="cite">[<a class="citelink" href="#r-ins-epic-6">6</a>]</sup></li></ul></div>
+    </div>
+    <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ins-epic-1">Pidsley et al. (2016). Genome Biol 17:208. <a href="https://doi.org/10.1186/s13059-016-1066-1" target="_blank" rel="noopener">doi.org/10.1186/s13059-016-1066-1</a></li><li id="r-ins-epic-2">Du et al. (2010). BMC Bioinformatics 11:587. <a href="https://doi.org/10.1186/1471-2105-11-587" target="_blank" rel="noopener">doi.org/10.1186/1471-2105-11-587</a></li><li id="r-ins-epic-3">Aryee et al. (2014). Bioinformatics 30:1363. <a href="https://doi.org/10.1093/bioinformatics/btu049" target="_blank" rel="noopener">doi.org/10.1093/bioinformatics/btu049</a></li><li id="r-ins-epic-4">Zhou, Triche, Laird & Shen (2018). Nucleic Acids Res 46:e123. <a href="https://doi.org/10.1093/nar/gky691" target="_blank" rel="noopener">doi.org/10.1093/nar/gky691</a></li><li id="r-ins-epic-5">Teschendorff et al. (2013). Bioinformatics 29:189. <a href="https://doi.org/10.1093/bioinformatics/bts680" target="_blank" rel="noopener">doi.org/10.1093/bioinformatics/bts680</a></li><li id="r-ins-epic-6">Houseman et al. (2012). BMC Bioinformatics 13:86. <a href="https://doi.org/10.1186/1471-2105-13-86" target="_blank" rel="noopener">doi.org/10.1186/1471-2105-13-86</a></li></ol></div>
+  </article>
+  <article class="card instrument">
+    <header><h3>Liquid chromatography-mass spectrometry (LC-MS/MS)</h3><p class="fam">Used for: Proteomics, metabolomics, lipidomics</p></header>
+    <h4>How it works</h4>
+    <ol class="steps"><li>Molecules are extracted, and for bottom-up proteomics proteins are digested into peptides with trypsin.<sup class="cite">[<a class="citelink" href="#r-ins-lcms-1">1</a>]</sup></li><li>Liquid chromatography separates the mixture over time, so each molecule leaves the column at its own retention time.<sup class="cite">[<a class="citelink" href="#r-ins-lcms-1">1</a>]</sup></li><li>Electrospray ionisation turns the molecules into charged ions in the gas phase.<sup class="cite">[<a class="citelink" href="#r-ins-lcms-2">2</a>]</sup></li><li>The mass analyser measures the mass-to-charge ratio (m/z) and intensity of each ion (MS1).<sup class="cite">[<a class="citelink" href="#r-ins-lcms-1">1</a>]</sup></li><li>Selected ions (DDA) or all ions in m/z windows (DIA) are fragmented, and the fragment spectra (MS2) identify the molecule.<sup class="cite">[<a class="citelink" href="#r-ins-lcms-3">3</a>]</sup></li></ol>
+    <div class="grid2">
+      <div><h4>What comes out</h4><p>Vendor RAW files, converted to mzML, then tables of intensities per feature, peptide or protein.<sup class="cite">[<a class="citelink" href="#r-ins-lcms-4">4</a>]</sup></p></div>
+      <div><h4>Where noise comes from</h4><ul><li>Molecules ionise with different efficiencies, so intensities of different molecules are not directly comparable.<sup class="cite">[<a class="citelink" href="#r-ins-lcms-1">1</a>]</sup></li><li>Values are often missing because a molecule fell below the detection limit.<sup class="cite">[<a class="citelink" href="#r-ins-lcms-5">5</a>]</sup></li><li>Signal drifts over long runs, and the sample matrix suppresses ionisation.<sup class="cite">[<a class="citelink" href="#r-ins-lcms-6">6</a>, <a class="citelink" href="#r-ins-lcms-7">7</a>]</sup></li></ul></div>
+    </div>
+    <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ins-lcms-1">Aebersold & Mann (2003). Nature 422:198. <a href="https://doi.org/10.1038/nature01511" target="_blank" rel="noopener">doi.org/10.1038/nature01511</a></li><li id="r-ins-lcms-2">Fenn et al. (1989). Science 246:64. <a href="https://doi.org/10.1126/science.2675315" target="_blank" rel="noopener">doi.org/10.1126/science.2675315</a></li><li id="r-ins-lcms-3">Ludwig et al. (2018). Mol Syst Biol 14:e8126. <a href="https://doi.org/10.15252/msb.20178126" target="_blank" rel="noopener">doi.org/10.15252/msb.20178126</a></li><li id="r-ins-lcms-4">Chambers et al. (2012). Nat Biotechnol 30:918. <a href="https://doi.org/10.1038/nbt.2377" target="_blank" rel="noopener">doi.org/10.1038/nbt.2377</a></li><li id="r-ins-lcms-5">Lazar et al. (2016). J Proteome Res 15:1116. <a href="https://doi.org/10.1021/acs.jproteome.5b00981" target="_blank" rel="noopener">doi.org/10.1021/acs.jproteome.5b00981</a></li><li id="r-ins-lcms-6">Dunn et al. (2011). Nat Protoc 6:1060. <a href="https://pubmed.ncbi.nlm.nih.gov/21720319/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/21720319/</a></li><li id="r-ins-lcms-7">Annesley (2003). Clin Chem 49:1041. <a href="https://pubmed.ncbi.nlm.nih.gov/12816898/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/12816898/</a></li></ol></div>
+  </article>
+  <article class="card instrument">
+    <header><h3>Affinity proteomics (Olink, SomaScan)</h3><p class="fam">Used for: Targeted proteomics in plasma and serum</p></header>
+    <h4>How it works</h4>
+    <ol class="steps"><li>Olink: two antibodies carrying DNA tags bind the same protein, and only when both are bound can the tags be joined, amplified and counted.<sup class="cite">[<a class="citelink" href="#r-ins-affinity-1">1</a>]</sup></li><li>SomaScan: chemically modified DNA aptamers bind proteins, and the amount of each bound aptamer is read out on a DNA array.<sup class="cite">[<a class="citelink" href="#r-ins-affinity-2">2</a>]</sup></li><li>Both platforms convert a protein signal into a DNA signal, which allows many proteins to be measured from microlitres of sample.<sup class="cite">[<a class="citelink" href="#r-ins-affinity-1">1</a>, <a class="citelink" href="#r-ins-affinity-2">2</a>]</sup></li></ol>
+    <div class="grid2">
+      <div><h4>What comes out</h4><p>Relative, platform-specific values for each protein, derived from qPCR or sequencing counts (Olink) or array fluorescence (SomaScan).<sup class="cite">[<a class="citelink" href="#r-ins-affinity-1">1</a>, <a class="citelink" href="#r-ins-affinity-2">2</a>]</sup></p></div>
+      <div><h4>Where noise comes from</h4><ul><li>The assay measures binding to a reagent, not the mass of the protein itself.<sup class="cite">[<a class="citelink" href="#r-ins-affinity-3">3</a>]</sup></li><li>Protein-altering genetic variants can change binding and mimic differences in abundance.<sup class="cite">[<a class="citelink" href="#r-ins-affinity-3">3</a>]</sup></li></ul></div>
+    </div>
+    <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ins-affinity-1">Assarsson et al. (2014). PLoS One 9:e95192. <a href="https://doi.org/10.1371/journal.pone.0095192" target="_blank" rel="noopener">doi.org/10.1371/journal.pone.0095192</a></li><li id="r-ins-affinity-2">Gold et al. (2010). PLoS One 5:e15004. <a href="https://doi.org/10.1371/journal.pone.0015004" target="_blank" rel="noopener">doi.org/10.1371/journal.pone.0015004</a></li><li id="r-ins-affinity-3">Sun et al. (2018). Nature 558:73. <a href="https://doi.org/10.1038/s41586-018-0175-2" target="_blank" rel="noopener">doi.org/10.1038/s41586-018-0175-2</a></li></ol></div>
+  </article>
+  <article class="card instrument">
+    <header><h3>Nuclear magnetic resonance (NMR)</h3><p class="fam">Used for: Metabolomics</p></header>
+    <h4>How it works</h4>
+    <ol class="steps"><li>The sample is placed in a strong magnetic field and excited with radio-frequency pulses.<sup class="cite">[<a class="citelink" href="#r-ins-nmr-1">1</a>]</sup></li><li>Atomic nuclei, usually hydrogen, emit signals whose frequencies depend on their chemical environment.<sup class="cite">[<a class="citelink" href="#r-ins-nmr-1">1</a>]</sup></li><li>Each metabolite gives a characteristic pattern of peaks, and peak area is proportional to concentration.<sup class="cite">[<a class="citelink" href="#r-ins-nmr-1">1</a>]</sup></li></ol>
+    <div class="grid2">
+      <div><h4>What comes out</h4><p>Free induction decays, processed into spectra and concentration tables.<sup class="cite">[<a class="citelink" href="#r-ins-nmr-1">1</a>]</sup></p></div>
+      <div><h4>Where noise comes from</h4><ul><li>Sensitivity is lower than for mass spectrometry, so fewer metabolites are detected.<sup class="cite">[<a class="citelink" href="#r-ins-nmr-1">1</a>, <a class="citelink" href="#r-ins-nmr-2">2</a>]</sup></li><li>Peaks overlap in complex mixtures.<sup class="cite">[<a class="citelink" href="#r-ins-nmr-1">1</a>]</sup></li><li>Measurements are highly reproducible and quantitative, which suits large cohorts.<sup class="cite">[<a class="citelink" href="#r-ins-nmr-1">1</a>]</sup></li></ul></div>
+    </div>
+    <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ins-nmr-1">Emwas et al. (2019). Metabolites 9:123. <a href="https://doi.org/10.3390/metabo9070123" target="_blank" rel="noopener">doi.org/10.3390/metabo9070123</a></li><li id="r-ins-nmr-2">Lu et al. (2017). Annu Rev Biochem 86:277. <a href="https://doi.org/10.1146/annurev-biochem-061516-044952" target="_blank" rel="noopener">doi.org/10.1146/annurev-biochem-061516-044952</a></li></ol></div>
+  </article>
+</section>
+
+<!-- 03 FORMATS -->
+<section class="view" id="v-formats" hidden>
+  <div class="prose"><h1>File formats, decoded</h1><p class="lede">Click any line to see what each field means. In my experience, most early pipeline bugs come from coordinates, genome builds and gene identifiers, not from the model itself.</p></div>
+  <div class="tabs" id="fmt-tabs" role="group" aria-label="Choose a file format"></div>
+  <section class="card" id="fmt-body"></section>
+  <section class="card">
+    <h3>SAM FLAG decoder</h3>
+    <p>The FLAG field packs twelve yes or no properties of a read into one integer, one bit each. Type a FLAG value from any BAM or CRAM to see what it means. Try 99, 147, 1024 or 2048.</p>
+    <div class="ctrl"><label for="flag-in">FLAG value <input type="number" id="flag-in" class="search" style="max-width:140px" min="0" max="4095" value="99"></label></div>
+    <ul class="flags" id="flag-out"></ul>
+    <p class="small">Bit definitions: <a href="https://samtools.github.io/hts-specs/SAMv1.pdf" target="_blank" rel="noopener">SAM format specification v1</a>.</p>
+  </section>
+  <section class="card">
+    <h3>Identifier hygiene</h3>
+    <ul><li>Store stable identifiers (Ensembl gene IDs, UniProt accessions, HMDB or ChEBI IDs, LIPID MAPS IDs) and map to gene symbols only for display, because symbols change over time.<sup class="cite">[<a class="citelink" href="#r-ids-1">1</a>]</sup></li><li>Record the genome build and annotation release (for example GRCh38 with a GENCODE release number) with every result.<sup class="cite">[<a class="citelink" href="#r-ids-2">2</a>]</sup></li><li>Spreadsheet software silently converts some gene symbols into dates, which has corrupted gene lists in many published supplementary files.<sup class="cite">[<a class="citelink" href="#r-ids-3">3</a>]</sup></li><li>HGNC renamed several genes, including the SEPT and MARCH families, partly to stop this conversion.<sup class="cite">[<a class="citelink" href="#r-ids-1">1</a>]</sup></li></ul>
+    <div class="boxref"><h4>References</h4><ol class="refs boxrefs"><li id="r-ids-1">Bruford et al. (2020). Nat Genet 52:754. <a href="https://doi.org/10.1038/s41588-020-0669-3" target="_blank" rel="noopener">doi.org/10.1038/s41588-020-0669-3</a></li><li id="r-ids-2">Frankish et al. (2019). Nucleic Acids Res 47:D766. <a href="https://doi.org/10.1093/nar/gky955" target="_blank" rel="noopener">doi.org/10.1093/nar/gky955</a></li><li id="r-ids-3">Ziemann, Eren & El-Osta (2016). Genome Biol 17:177. <a href="https://doi.org/10.1186/s13059-016-1044-7" target="_blank" rel="noopener">doi.org/10.1186/s13059-016-1044-7</a></li></ol></div>
+  </section>
+</section>
+
+<!-- 04 GLOSSARY -->
+<section class="view" id="v-glossary" hidden>
+  <div class="prose"><h1>Glossary</h1><p class="lede">The words that get used in lab meetings as if everyone already knows them. Nobody does at first, so search freely.</p></div>
+  <div class="ctrl"><label for="g-search" class="sr">Search terms</label><input type="search" id="g-search" class="search" placeholder="Search, for example dispersion or VAF"><span class="small" id="g-count"></span></div>
+  <dl id="g-list"></dl>
+  <div class="card boxref-card" id="g-refs"></div>
+</section>
+
+<!-- 05 QUIZ -->
+<section class="view" id="v-quiz" hidden>
+  <div class="prose"><h1>Self-check quiz</h1><p class="lede">Ten quick questions on the biology, the instruments and the file formats covered in this guide. There is no grade, only explanations.</p></div>
+  <section class="card" id="quiz-box"></section>
+</section>
+
+</main>
+</div>
+<script>/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
